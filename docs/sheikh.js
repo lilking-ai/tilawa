@@ -3,7 +3,7 @@
 const AGENT_ID = "agent_8601m7ddnakpfdqv57gk9n1w6pfz";
 const SDK_URL = "https://cdn.jsdelivr.net/npm/@elevenlabs/client@1.36.1/+esm";
 const DAILY_TEXT = 40, DAILY_VOICE = 8;
-  const OPEN = false; // AI Sheikh closed until December. Set to true to switch it back on.
+  const OPEN = true; // AI Sheikh closed until December. Set to true to switch it back on.
 
 const T = window.Tilawa;
 if (T) init();
