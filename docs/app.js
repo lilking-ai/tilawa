@@ -50,7 +50,7 @@ function emitChange(){if(applyingRemote)return;clearTimeout(changeTimer);changeT
 const store={get(k,d){try{const v=localStorage.getItem("tilawa."+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
   set(k,v){try{localStorage.setItem("tilawa."+k,JSON.stringify(v))}catch(e){}if(SYNC_KEYS.has(k))emitChange()}};
 const S={
-  lang:store.get("lang",(()=>{const n=(navigator.language||"en").slice(0,2).toLowerCase();return (window.TILAWA_LANGS||[]).some(l=>l.code===n)?n:"en"})()),
+  lang:store.get("lang",(()=>{return "so";const n=(navigator.language||"en").slice(0,2).toLowerCase();return (window.TILAWA_LANGS||[]).some(l=>l.code===n)?n:"en"})()),
   theme:store.get("theme","dark"),
   qs:store.get("qs",0),tr:store.get("tr","en.sahih"),layout:store.get("layout","cards"),follow:store.get("follow",true),
   surah:store.get("surah",1),reciterId:store.get("reciterId",null),moshafId:store.get("moshafId",null),
