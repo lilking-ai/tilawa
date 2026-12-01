@@ -290,3 +290,6 @@ html[data-skin=kiswah] .banner{background-image:repeating-linear-gradient(90deg,
 .dv-ar{font:400 24px/1.8 "Amiri Quran",Amiri,serif;direction:rtl;margin:6px 0;color:var(--ink)}
 .dv-en{margin:4px 0;color:var(--muted);font-size:15px}
 .dv-ref{font-size:13px;color:var(--accent)}
+
+/* make sure reader text always uses the theme's text colour */
+.reader{color:var(--ink)}
