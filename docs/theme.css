@@ -1,6 +1,6 @@
 /* ===== Tilawa theme: Night & gold. Loaded last; overrides styles.css and extras.css. ===== */
 :root{--bg:#050A12;--paper:#0B1322;--raise:#111C30;--ink:#E8EEF8;--muted:#8FA3BF;--line:rgba(74,144,217,.18);--accent:#4A90D9;--accent-ink:#050A12;--gold:#4A90D9;--hl:rgba(74,144,217,.14);--shadow:none;--quran:#E8EEF8}
-[data-theme=dark]{--bg:#0C1815;--paper:#11201C;--raise:#172A25;--ink:#ECE4CF;--muted:#93A59C;--line:rgba(212,178,106,.15);--accent:#D4B26A;--accent-ink:#13201C;--gold:#D4B26A;--hl:rgba(212,178,106,.09);--shadow:none;--quran:#F1E8CF}
+[data-theme=dark]{--bg:#050A12;--paper:#0B1322;--raise:#111C30;--ink:#E8EEF8;--muted:#8FA3BF;--line:rgba(74,144,217,.18);--accent:#4A90D9;--accent-ink:#050A12;--gold:#4A90D9;--hl:rgba(74,144,217,.14);--shadow:none;--quran:#E8EEF8}
 html{background:var(--bg)}
 body{font-family:"Figtree",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Noto Naskh Arabic",sans-serif;background:var(--bg);color:var(--ink);font-size:15.5px}
 [dir=rtl] body{font-family:"Noto Naskh Arabic","Figtree",-apple-system,sans-serif}
@@ -291,5 +291,5 @@ html[data-skin=kiswah] .banner{background-image:repeating-linear-gradient(90deg,
 .dv-en{margin:4px 0;color:var(--muted);font-size:15px}
 .dv-ref{font-size:13px;color:var(--accent)}
 
-/* make sure reader text always uses the theme's text colour */
-.reader{color:var(--ink)}
+/* keep reader content inside the screen width (stops Arabic and translations running off the right edge) */
+#reader,#reader *{max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
