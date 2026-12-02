@@ -1,13 +1,18 @@
-// Tilawa service worker: makes the app installable and lets surahs you've
-// already opened be read offline. Audio is streamed, not cached.
-const VERSION = "tilawa-v17";
-const SHELL = ["./", "index.html", "styles.css", "extras.css", "theme.css", "i18n.js", "i18n-extra.js", "app.js", "early.js", "onboarding.js", "recite.js", "ui.js", "prayer.js", "fb.js", "sync.js", "sheikh.js", "daily.js", "firebase-config.js", "manifest.webmanifest", "icons/icon-192.png"];
+// Tilawa service worker: makes the app installable, loads instantly on repeat visits,
+// and lets surahs you've already opened be read offline. Audio is streamed, not cached.
+const VERSION = "tilawa-v18";
+const SHELL = ["./", "index.html", "styles.css", "extras.css", "theme.css", "i18n.js", "i18n-extra.js", "app.js", "early.js", "onboarding.js", "recite.js", "ui.js", "prayer.js", "fb.js", "sync.js", "sheikh.js", "daily.js", "install.js", "firebase-config.js", "manifest.webmanifest", "icons/icon-192.png"];
 const SHELL_CACHE = VERSION + "-shell";
 const DATA_CACHE = VERSION + "-data";
 const DATA_HOSTS = ["api.alquran.cloud", "api.aladhan.com", "api.quran.com", "mp3quran.net", "fonts.googleapis.com", "fonts.gstatic.com", "www.gstatic.com"];
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(SHELL_CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  // Cache each file on its own so one missing file can't stop the worker from installing.
+  e.waitUntil(
+    caches.open(SHELL_CACHE)
+      .then((c) => Promise.all(SHELL.map((u) => c.add(u).catch(() => {}))))
+      .then(() => self.skipWaiting())
+  );
 });
 
 self.addEventListener("activate", (e) => {
@@ -16,6 +21,18 @@ self.addEventListener("activate", (e) => {
       .then(() => self.clients.claim())
   );
 });
+
+// Serve from cache straight away and refresh it in the background.
+function staleWhileRevalidate(req, cacheName) {
+  return caches.open(cacheName).then(async (cache) => {
+    const cached = await cache.match(req);
+    const network = fetch(req).then((res) => {
+      if (res.ok || res.type === "opaque") cache.put(req, res.clone());
+      return res;
+    }).catch(() => cached);
+    return cached || network;
+  });
+}
 
 self.addEventListener("fetch", (e) => {
   const req = e.request;
@@ -27,28 +44,14 @@ self.addEventListener("fetch", (e) => {
   if (/googleapis\.com$/.test(url.hostname) && url.hostname !== "fonts.googleapis.com") return;
   if (url.pathname.startsWith("/__/") || url.searchParams.has("oobCode")) return; // Firebase Hosting reserved URLs (auth handler)
 
-  // App shell: network first so updates show up, cache as fallback.
+  // App shell: instant from cache, updated in the background (new version shows on the next visit).
   if (url.origin === self.location.origin) {
-    e.respondWith(
-      fetch(req).then((res) => {
-        if (res.ok) { const copy = res.clone(); caches.open(SHELL_CACHE).then((c) => c.put(req, copy)); }
-        return res;
-      }).catch(() => caches.match(req).then((r) => r || caches.match("index.html")))
-    );
+    e.respondWith(staleWhileRevalidate(req, SHELL_CACHE).then((r) => r || caches.match("index.html")));
     return;
   }
 
   // Quran text, reciter list, fonts, SDK: stale-while-revalidate.
   if (DATA_HOSTS.includes(url.hostname)) {
-    e.respondWith(
-      caches.open(DATA_CACHE).then(async (cache) => {
-        const cached = await cache.match(req);
-        const network = fetch(req).then((res) => {
-          if (res.ok || res.type === "opaque") cache.put(req, res.clone());
-          return res;
-        }).catch(() => cached);
-        return cached || network;
-      })
-    );
+    e.respondWith(staleWhileRevalidate(req, DATA_CACHE));
   }
 });
