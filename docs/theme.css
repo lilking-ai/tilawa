@@ -1,10 +1,10 @@
 /* ===== Tilawa theme: Night & gold. Loaded last; overrides styles.css and extras.css. ===== */
 :root{--bg:#050A12;--paper:#0B1322;--raise:#111C30;--ink:#E8EEF8;--muted:#8FA3BF;--line:rgba(74,144,217,.18);--accent:#4A90D9;--accent-ink:#050A12;--gold:#4A90D9;--hl:rgba(74,144,217,.14);--shadow:none;--quran:#E8EEF8}
-[data-theme=dark]{--bg:#0C1815;--paper:#11201C;--raise:#172A25;--ink:#ECE4CF;--muted:#93A59C;--line:rgba(212,178,106,.15);--accent:#D4B26A;--accent-ink:#13201C;--gold:#D4B26A;--hl:rgba(212,178,106,.09);--shadow:none;--quran:#F1E8CF}
+[data-theme=dark]{--bg:#0C1118;--paper:#101721;--raise:#151F2C;--ink:#CFDBEC;--muted:#7996BF;--line:rgba(106,150,212,.15);--accent:#6A96D4;--accent-ink:#111822;--gold:#6A96D4;--hl:rgba(106,150,212,.09);--shadow:none;--quran:#CFDDF1}
 html{background:var(--bg)}
 body{font-family:"Figtree",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Noto Naskh Arabic",sans-serif;background:var(--bg);color:var(--ink);font-size:15.5px}
 [dir=rtl] body{font-family:"Noto Naskh Arabic","Figtree",-apple-system,sans-serif}
-::selection{background:rgba(212,178,106,.35)}
+::selection{background:rgba(106,150,212,.35)}
 header{background:color-mix(in srgb,var(--bg) 84%,transparent);border-bottom:1px solid var(--line)}
 .brand{font-family:"Marcellus",serif;font-size:21px;font-weight:400;letter-spacing:.03em;color:var(--ink)}
 .brand .sub{color:var(--gold);font-family:"Amiri Quran",Amiri,serif;font-size:22px}
@@ -139,7 +139,7 @@ aside{background:var(--paper)}
 .pf-sync{color:var(--gold)!important}
 .avatar-btn{border:1px solid var(--line);color:var(--gold)}
 .av-initial{color:var(--gold)}
-.ob{background:radial-gradient(900px 520px at 50% -8%,rgba(212,178,106,.12),transparent 60%),var(--bg)}
+.ob{background:radial-gradient(900px 520px at 50% -8%,rgba(106,150,212,.12),transparent 60%),var(--bg)}
 .ob-progress span{background:var(--gold)}
 .ob-logo{background:var(--hl);color:var(--gold);border:1px solid var(--line);border-radius:22px}
 .ob-hero h1{font-family:"Marcellus",serif;font-weight:400;letter-spacing:.02em;font-size:40px}
@@ -250,38 +250,38 @@ aside{background:var(--paper)}
 .pt-geo{margin-top:10px}
 .pt-geo svg{color:var(--gold)}
 .pt-wait{display:grid;place-items:center;padding:60px 0}
-.pt-banner{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);z-index:95;display:flex;align-items:center;gap:14px;width:min(520px,calc(100% - 24px));padding:12px 12px 12px 18px;border-radius:18px;background:#0C1815;color:#EBDCAE;border:1px solid rgba(212,178,106,.35);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.pt-banner{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);z-index:95;display:flex;align-items:center;gap:14px;width:min(520px,calc(100% - 24px));padding:12px 12px 12px 18px;border-radius:18px;background:#0C1118;color:#AEC7EB;border:1px solid rgba(106,150,212,.35);box-shadow:0 18px 40px rgba(0,0,0,.35)}
 .pt-banner[hidden]{display:none}
-.pt-banner .pt-ar{font-family:"Amiri Quran",Amiri,serif;font-size:28px;color:#D4B26A}
+.pt-banner .pt-ar{font-family:"Amiri Quran",Amiri,serif;font-size:28px;color:#6A96D4}
 .pt-bt{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
 .pt-bt b{font-size:16px}
-.pt-bt span{font-size:13px;color:rgba(235,220,174,.75)}
-.pt-bstop{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:12px;background:#D4B26A;color:#13201C;font-weight:600;flex:none}
+.pt-bt span{font-size:13px;color:rgba(174,199,235,.75)}
+.pt-bstop{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:12px;background:#6A96D4;color:#111822;font-weight:600;flex:none}
 /* Early Access: Kiswah theme (black and gold) */
-html[data-skin=kiswah]{--bg:#0B0B0C;--paper:#141414;--raise:#1C1B19;--ink:#EFE6CC;--muted:#9C9686;--line:rgba(201,162,74,.2);--accent:#C9A24A;--accent-ink:#0B0B0C;--gold:#C9A24A;--hl:rgba(201,162,74,.1);--quran:#F3EAD0;color-scheme:dark}
+html[data-skin=kiswah]{--bg:#0B0B0C;--paper:#141414;--raise:#1C1B19;--ink:#CCDBEF;--muted:#9C9686;--line:rgba(74,127,201,.2);--accent:#4A7FC9;--accent-ink:#0B0B0C;--gold:#4A7FC9;--hl:rgba(74,127,201,.1);--quran:#D0DFF3;color-scheme:dark}
 html[data-skin=kiswah] body{background:#0B0B0C}
-html[data-skin=kiswah] .banner{background-image:repeating-linear-gradient(90deg,rgba(201,162,74,.05) 0 1px,transparent 1px 22px)}
-.ea-tag{display:inline-block;margin:4px 0 2px;padding:2px 9px;border-radius:999px;background:rgba(201,162,74,.14);color:#C9A24A;font-size:12px;font-weight:600;width:max-content}
+html[data-skin=kiswah] .banner{background-image:repeating-linear-gradient(90deg,rgba(74,127,201,.05) 0 1px,transparent 1px 22px)}
+.ea-tag{display:inline-block;margin:4px 0 2px;padding:2px 9px;border-radius:999px;background:rgba(74,127,201,.14);color:#4A7FC9;font-size:12px;font-weight:600;width:max-content}
 .sp-early{position:relative;margin-top:14px;font-family:"Marcellus",serif;font-size:15px;letter-spacing:.06em;color:#4A90D9;opacity:0;animation:spBy .5s ease 1.5s forwards}
-.ea{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:24px;background:radial-gradient(600px 520px at 50% 40%,#1E1A10,#0B0B0C 70%);color:#EFE6CC;animation:eaIn .5s ease both;overflow-y:auto}
+.ea{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:24px;background:radial-gradient(600px 520px at 50% 40%,#0F161F,#0B0B0C 70%);color:#CCDBEF;animation:eaIn .5s ease both;overflow-y:auto}
 .ea.out{opacity:0;transition:opacity .35s}
 @keyframes eaIn{from{opacity:0}to{opacity:1}}
 .ea-in{position:relative;max-width:400px;width:100%;text-align:center;padding:40px 8px 20px}
-.ea-arch{position:absolute;left:50%;top:-10px;width:300px;height:360px;transform:translateX(-50%);color:#C9A24A;opacity:.35;pointer-events:none}
+.ea-arch{position:absolute;left:50%;top:-10px;width:300px;height:360px;transform:translateX(-50%);color:#4A7FC9;opacity:.35;pointer-events:none}
 .ea-arch path{fill:none;stroke:currentColor;stroke-linecap:round;stroke-dasharray:600;stroke-dashoffset:600;animation:spDraw 2.4s ease forwards}
-.ea-k{position:relative;color:#C9A24A;font-weight:600;font-size:14px;letter-spacing:.08em;margin:30px 0 8px}
-.ea h2{position:relative;font-family:"Marcellus",serif;font-weight:400;font-size:36px;line-height:1.15;margin:0 0 10px;color:#F3EAD0}
+.ea-k{position:relative;color:#4A7FC9;font-weight:600;font-size:14px;letter-spacing:.08em;margin:30px 0 8px}
+.ea h2{position:relative;font-family:"Marcellus",serif;font-weight:400;font-size:36px;line-height:1.15;margin:0 0 10px;color:#D0DFF3}
 .ea-sub{position:relative;color:#B5AE9C;line-height:1.55;margin:0 0 26px}
-.ea ul{position:relative;list-style:none;margin:0 0 28px;padding:0;text-align:start;border-top:1px solid rgba(201,162,74,.2)}
-.ea li{display:flex;align-items:center;gap:14px;padding:14px 4px;border-bottom:1px solid rgba(201,162,74,.2);line-height:1.45}
-.ea-ic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;flex:none;background:rgba(201,162,74,.12);color:#C9A24A}
-.ea-go{position:relative;width:100%;min-height:52px;border-radius:14px;background:#C9A24A;color:#0B0B0C;font-weight:600;font-size:16px}
+.ea ul{position:relative;list-style:none;margin:0 0 28px;padding:0;text-align:start;border-top:1px solid rgba(74,127,201,.2)}
+.ea li{display:flex;align-items:center;gap:14px;padding:14px 4px;border-bottom:1px solid rgba(74,127,201,.2);line-height:1.45}
+.ea-ic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;flex:none;background:rgba(74,127,201,.12);color:#4A7FC9}
+.ea-go{position:relative;width:100%;min-height:52px;border-radius:14px;background:#4A7FC9;color:#0B0B0C;font-weight:600;font-size:16px}
 @media (prefers-reduced-motion:reduce){.ea,.ea-arch path{animation:none;stroke-dashoffset:0}}
 .ob-guest{margin-top:0}
-.pt-v.pt-vx{color:#C9A24A;border-color:rgba(201,162,74,.5)}
-.pt-v.pt-vx.on{background:#C9A24A;color:#0B0B0C;border-color:#C9A24A}
+.pt-v.pt-vx{color:#4A7FC9;border-color:rgba(74,127,201,.5)}
+.pt-v.pt-vx.on{background:#4A7FC9;color:#0B0B0C;border-color:#4A7FC9}
 .pt-v.lock{opacity:.45}
-.pt-ea{color:#C9A24A}.pt-ea a{color:inherit;text-decoration:underline}
+.pt-ea{color:#4A7FC9}.pt-ea a{color:inherit;text-decoration:underline}
 
 /* daily verse card on the home screen */
 .dv{margin:16px auto 0;max-width:760px;padding:16px 20px;border:1px solid rgba(74,144,217,.35);border-radius:14px;background:var(--paper);text-align:center}
