@@ -11,7 +11,7 @@
   function dayNum(k) { var p = k.split("-").map(Number); return Math.floor(Date.UTC(p[0], p[1] - 1, p[2]) / 864e5); }
   function pick(list, n, seed) { var out = [], len = list.length; for (var i = 0; i < n && i < len; i++) out.push(list[(seed + i) % len]); return out; }
   var CSS = ".lib{margin:16px auto 0;max-width:760px;display:grid;gap:12px}" +
-    ".lib-card{padding:16px 18px;border:1px solid rgba(74,144,217,.3);border-radius:14px;background:var(--paper)}" +
+    ".lib-card{padding:16px 18px;border:1px solid rgba(217,174,74,.3);border-radius:14px;background:var(--paper)}" +
     ".lib-k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 8px;font-weight:600}" +
     ".lib-ar{font-family:'Amiri Quran',Amiri,serif;font-size:22px;line-height:1.9;direction:rtl;text-align:right;margin:6px 0;color:var(--ink)}" +
     ".lib-en{color:var(--muted);font-size:15px;line-height:1.6;margin:6px 0}" +
