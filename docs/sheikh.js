@@ -4,7 +4,19 @@ import { getApp, SDK, configured } from "./fb.js";
 
 const MODEL = "gemini-2.5-flash";
 const DAILY_TEXT = 40;
-const OPEN = true;
+const OPEN = false;
+
+
+const SORRY = {
+  en: "Sorry, the AI Sheikh is down and unavailable right now because of an app issue. We are working on it. Please try again later.",
+  ar: "\u0639\u0630\u0631\u064b\u0627\u060c \u0627\u0644\u0634\u064a\u062e \u0627\u0644\u0630\u0643\u064a \u0645\u062a\u0648\u0642\u0641 \u0648\u063a\u064a\u0631 \u0645\u062a\u0627\u062d \u062d\u0627\u0644\u064a\u064b\u0627 \u0628\u0633\u0628\u0628 \u0645\u0634\u0643\u0644\u0629 \u0641\u064a \u0627\u0644\u062a\u0637\u0628\u064a\u0642. \u0646\u0639\u0645\u0644 \u0639\u0644\u0649 \u0625\u0635\u0644\u0627\u062d\u0647\u0627\u060c \u064a\u0631\u062c\u0649 \u0627\u0644\u0645\u062d\u0627\u0648\u0644\u0629 \u0644\u0627\u062d\u0642\u064b\u0627.",
+  so: "Waan ka xumahay, Sheikh-ka AI wuu joogsan yahay oo hadda ma heli karo sababtoo ah dhibaato app. Waan ka shaqaynaynaa. Fadlan dib u isku day markale."
+};
+function sorryText() {
+  var l = (window.Tilawa && window.Tilawa.getLang && window.Tilawa.getLang()) || document.documentElement.lang || "en";
+  l = String(l).slice(0, 2).toLowerCase();
+  return SORRY[l] || SORRY.en;
+}
 
 const T = window.Tilawa;
 if (T) init();
@@ -70,7 +82,7 @@ function init() {
   }
   function render() {
     panel.dir = T.dir();
-    if (!OPEN) { panel.innerHTML = `<div class="sh-head"><div class="sh-av">${I.chat}</div><div class="t"><b>${esc(t("shTitle"))}</b><span class="muted">${esc(t("shSub"))}</span></div><button class="iconbtn" data-act="close" aria-label="Close">${I.x}</button></div><div class="sh-gate sh-closed">${I.chat}<p>${esc(t("shClosed"))}</p></div>`; return; }
+    if (!OPEN) { panel.innerHTML = `<div class="sh-head"><div class="sh-av">${I.chat}</div><div class="t"><b>${esc(t("shTitle"))}</b><span class="muted">${esc(t("shSub"))}</span></div><button class="iconbtn" data-act="close" aria-label="Close">${I.x}</button></div><div class="sh-gate sh-closed">${I.chat}<p>${esc(sorryText())}</p></div>`; return; }
     panel.innerHTML = `<div class="sh-head"><div class="sh-av">${I.chat}</div><div class="t"><b>${esc(t("shTitle"))}</b><span class="muted">${esc(t("shSub"))}</span></div>
       <button class="iconbtn" data-act="new" title="${esc(t("shNew"))}" aria-label="${esc(t("shNew"))}">${I.plus}</button>
       <button class="iconbtn" data-act="close" aria-label="Close">${I.x}</button></div>
