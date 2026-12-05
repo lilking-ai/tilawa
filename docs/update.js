@@ -5,8 +5,8 @@
   if (!("serviceWorker" in navigator)) return;
   var KEY = "tilawa.lastReload";
   var shown = false;
-  var CSS = ".upd{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 96px);transform:translateX(-50%);z-index:400;display:flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;border:1px solid rgba(74,144,217,.45);background:var(--raise);color:var(--ink);font-size:14px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.4);white-space:nowrap}" +
-    ".upd-dot{width:8px;height:8px;border-radius:50%;background:#4A90D9;animation:updPulse 1s ease-in-out infinite}" +
+  var CSS = ".upd{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 96px);transform:translateX(-50%);z-index:400;display:flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;border:1px solid rgba(217,174,74,.45);background:var(--raise);color:var(--ink);font-size:14px;font-weight:600;box-shadow:0 8px 24px .4);white-space:nowrap}" +
+    ".upd-dot{width:8px;height:8px;border-radius:50%;background:#D9AE4A;animation:updPulse 1s ease-in-out infinite}" +
     "@keyframes updPulse{50%{opacity:.25}}";
 
   function show(text) {
