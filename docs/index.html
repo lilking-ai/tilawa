@@ -22,6 +22,33 @@
 <script>try{var _t=+localStorage.getItem("tilawa.splashAt")||0;if(Date.now()-_t<6*3600e3){document.documentElement.classList.add("nosplash")}else{localStorage.setItem("tilawa.splashAt",String(Date.now()))}}catch(e){}</script>
 </head>
 <body>
+<div id="maint" role="alert" style="position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:24px;background:#050A12;color:#E8EEF8;text-align:center;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+  <div style="max-width:440px">
+    <div style="font-size:40px;margin-bottom:10px">&#9888;</div>
+    <div data-l="en">
+      <h1 style="font-size:22px;margin:0 0 12px">Tilawa is down for now</h1>
+      <p style="color:#C5D1E3;line-height:1.6">Sorry, Tilawa is unavailable right now because of an app issue. We are working on it. Please try again later.</p>
+    </div>
+    <div data-l="ar" dir="rtl" hidden>
+      <h1 style="font-size:22px;margin:0 0 12px">تلاوة متوقف مؤقتًا</h1>
+      <p style="color:#C5D1E3;line-height:1.6">عذرًا، تطبيق تلاوة غير متاح حاليًا بسبب مشكلة في التطبيق. نعمل على إصلاحها، يرجى المحاولة لاحقًا.</p>
+    </div>
+    <div data-l="so" hidden>
+      <h1 style="font-size:22px;margin:0 0 12px">Tilawa way joogsan tahay hadda</h1>
+      <p style="color:#C5D1E3;line-height:1.6">Waan ka xumahay, Tilawa ma heli karo hadda sababtoo ah dhibaato app. Waan ka shaqaynaynaa. Fadlan dib u isku day markale.</p>
+    </div>
+    <p style="margin-top:18px;font-size:14px"><a href="privacy.html" style="color:#4A90D9">Privacy Policy</a> &middot; &copy; 2026 Tilawa. All rights reserved.</p>
+  </div>
+</div>
+<style>body.down>*:not(#maint){display:none!important}</style>
+<script>
+(function(){
+  var l=(navigator.language||"en").slice(0,2).toLowerCase();
+  if(l!=="ar"&&l!=="so")l="en";
+  document.querySelectorAll("#maint [data-l]").forEach(function(el){el.hidden=el.getAttribute("data-l")!==l;});
+  document.body.classList.add("down");
+})();
+</script>
 <div id="splash" class="splash" aria-hidden="true"><div class="sp-in"><svg class="sp-star" viewBox="0 0 200 240"><g fill="none" stroke="currentColor" stroke-linecap="round"><path stroke-width="1.6" d="M40 236V104c0-42 30-70 60-90c30 20 60 48 60 90v132"/><path stroke-width=".9" d="M54 236V108c0-33 22-56 46-72c24 16 46 39 46 72v128"/></g></svg><div class="sp-word">تلاوة</div><div class="sp-line"></div><div class="sp-by">by Yaqub<span>يعقوب</span></div></div></div>
 <div class="app">
   <header>
