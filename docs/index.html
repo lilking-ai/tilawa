@@ -37,15 +37,33 @@
       <h1 style="font-size:22px;margin:0 0 12px">Tilawa way joogsan tahay hadda</h1>
       <p style="color:#C5D1E3;line-height:1.6">Waan ka xumahay, Tilawa ma heli karo hadda sababtoo ah dhibaato app. Waan ka shaqaynaynaa. Fadlan dib u isku day markale.</p>
     </div>
+    <p data-reason style="margin:14px 0 0;font-style:italic;color:#8FA3BF;line-height:1.6"></p>
+    <button type="button" data-enter style="margin-top:18px;padding:12px 22px;border-radius:12px;border:1px solid rgba(74,144,217,.5);background:#111C30;color:#E8EEF8;font-size:15px;font-weight:600;cursor:pointer"></button>
     <p style="margin-top:18px;font-size:14px"><a href="privacy.html" style="color:#4A90D9">Privacy Policy</a> &middot; &copy; 2026 Tilawa. All rights reserved.</p>
   </div>
 </div>
 <style>body.down>*:not(#maint){display:none!important}</style>
 <script>
 (function(){
+  var M=document.getElementById("maint");
+  try{ if(sessionStorage.getItem("tilawa.enterAnyway")==="1"){ M.remove(); return; } }catch(e){}
   var l=(navigator.language||"en").slice(0,2).toLowerCase();
   if(l!=="ar"&&l!=="so")l="en";
-  document.querySelectorAll("#maint [data-l]").forEach(function(el){el.hidden=el.getAttribute("data-l")!==l;});
+  var R={
+    en:["The Quran app is taking a short nap.","The developer is drinking tea and thinking about the next update.","Our servers went for a walk and forgot to come back.","A cat walked across the keyboard.","The app stepped out to get some fresh air."],
+    ar:["التطبيق يأخذ قيلولة قصيرة.","المطور يشرب الشاي ويفكر في التحديث القادم.","الخوادم خرجت للتنزه ونسيت العودة.","قطة مرّت على لوحة المفاتيح.","التطبيق خرج ليتنفس هواءً نقيًا."],
+    so:["App-ku wuxuu qaylo yar qaadanayaa.","Horumariyaha wuxuu cabbayaa shaah wuxuuna ka fikirayaa cusboonaysiinta xigta.","Server-yadu waxay u baxeen socod ma soo noqon.","Bisad ayaa kiiboodhka ku socotay.","App-ku wuxuu u baxay hawo cusub oo neefsado."]
+  };
+  var EB={en:"Enter anyway",ar:"الدخول على أي حال",so:"Gal si kastaba"};
+  M.querySelectorAll("[data-l]").forEach(function(el){ el.hidden = el.getAttribute("data-l")!==l; });
+  var list=R[l];
+  M.querySelector("[data-reason]").textContent = list[Math.floor(Math.random()*list.length)];
+  var btn=M.querySelector("[data-enter]");
+  btn.textContent=EB[l];
+  btn.addEventListener("click",function(){
+    try{ sessionStorage.setItem("tilawa.enterAnyway","1"); }catch(e){}
+    M.remove(); document.body.classList.remove("down");
+  });
   document.body.classList.add("down");
 })();
 </script>
