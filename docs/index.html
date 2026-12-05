@@ -29,37 +29,31 @@
     <div data-l="en">
       <h1 style="font-size:24px;margin:0 0 14px;line-height:1.3">We are rebranding Tilawa</h1>
       <p style="color:#C5D1E3;line-height:1.7;margin:0 0 12px">The app is closed for now while we rebrand it and fix a lot of problems that came up.</p>
-      <p style="color:#8FA3BF;line-height:1.7;margin:0">Thank you for your patience. We will be back soon.</p>
+      <p style="color:#8FA3BF;line-height:1.7;margin:0 0 18px">Thank you for your patience. We will be back soon.</p>
+      <p style="color:#8FA3BF;line-height:1.7;margin:0;font-size:14px">Questions? Email us at <a href="mailto:tilawa.quran@yahoo.com" style="color:#4A90D9;font-weight:600">tilawa.quran@yahoo.com</a></p>
     </div>
     <div data-l="ar" dir="rtl" hidden>
       <h1 style="font-size:24px;margin:0 0 14px;line-height:1.3">نحن نغيّر هوية تلاوة</h1>
       <p style="color:#C5D1E3;line-height:1.7;margin:0 0 12px">التطبيق مغلق مؤقتًا بينما نغيّر هويته ونصلح الكثير من المشكلات التي ظهرت.</p>
-      <p style="color:#8FA3BF;line-height:1.7;margin:0">شكرًا لصبركم، وسنعود قريبًا.</p>
+      <p style="color:#8FA3BF;line-height:1.7;margin:0 0 18px">شكرًا لصبركم، وسنعود قريبًا.</p>
+      <p style="color:#8FA3BF;line-height:1.7;margin:0;font-size:14px">للاستفسار: <a href="mailto:tilawa.quran@yahoo.com" style="color:#4A90D9;font-weight:600">tilawa.quran@yahoo.com</a></p>
     </div>
     <div data-l="so" hidden>
       <h1 style="font-size:24px;margin:0 0 14px;line-height:1.3">Waxaan magac cusub u beddelayaa Tilawa</h1>
       <p style="color:#C5D1E3;line-height:1.7;margin:0 0 12px">App-ku hadda waa xidhan yahay inta aanu u beddelayno magaca oo aanu hagaajinayno dhibaatooyin badan oo soo ifbaxay.</p>
-      <p style="color:#8FA3BF;line-height:1.7;margin:0">Mahadsanid samirkaaga. Dhowaan ayaan soo laabanaynaa.</p>
+      <p style="color:#8FA3BF;line-height:1.7;margin:0 0 18px">Mahadsanid samirkaaga. Dhowaan ayaan soo laabanaynaa.</p>
+      <p style="color:#8FA3BF;line-height:1.7;margin:0;font-size:14px">Su'aalo? Nala soo xiriir: <a href="mailto:tilawa.quran@yahoo.com" style="color:#4A90D9;font-weight:600">tilawa.quran@yahoo.com</a></p>
     </div>
-    <button type="button" data-enter style="margin-top:24px;padding:13px 24px;border-radius:12px;border:1px solid rgba(74,144,217,.55);background:#4A90D9;color:#050A12;font-size:15px;font-weight:700;cursor:pointer"></button>
-    <p style="margin:18px 0 0;font-size:13px"><a href="privacy.html" style="color:#4A90D9">Privacy Policy</a> &middot; &copy; 2026 Tilawa. All rights reserved.</p>
+    <p style="margin:22px 0 0;font-size:13px"><a href="privacy.html" style="color:#4A90D9">Privacy Policy</a> &middot; &copy; 2026 Tilawa. All rights reserved.</p>
   </div>
 </div>
 <style>body.down>*:not(#maint){display:none!important}</style>
 <script>
 (function(){
   var M=document.getElementById("maint");
-  try{ if(sessionStorage.getItem("tilawa.enterAnyway")==="1"){ M.remove(); return; } }catch(e){}
   var l=(navigator.language||"en").slice(0,2).toLowerCase();
   if(l!=="ar"&&l!=="so")l="en";
-  var EB={en:"Enter the app",ar:"الدخول إلى التطبيق",so:"Gal app-ka"};
   M.querySelectorAll("[data-l]").forEach(function(el){ el.hidden = el.getAttribute("data-l")!==l; });
-  var btn=M.querySelector("[data-enter]");
-  btn.textContent=EB[l];
-  btn.addEventListener("click",function(){
-    try{ sessionStorage.setItem("tilawa.enterAnyway","1"); }catch(e){}
-    M.remove(); document.body.classList.remove("down");
-  });
   document.body.classList.add("down");
 })();
 </script>
