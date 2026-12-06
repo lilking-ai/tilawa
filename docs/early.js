@@ -1,4 +1,4 @@
-/* Tilawa - Early Access. Scanning Yaqub's special QR code opens the app with ?early=<code>,
+/* Tilawa - Early Access. Scanning Sakinah's special QR code opens the app with ?early=<code>,
    which unlocks the Kiswah theme (black and gold), an Early Access badge, and first place in line
    for the AI Sheikh. The code is checked against a hash, so it isn't written in the app.
    Classic script: talks to app.js through window.Tilawa. */
@@ -33,7 +33,7 @@ var unlockedNow=false;
 })();
 applySkin();
 
-/* a line under "by Yaqub" in the opening animation */
+/* a line under "by Sakinah" in the opening animation */
 if(isEarly()){var by=document.querySelector("#splash .sp-by");if(by){var e=document.createElement("div");e.className="sp-early";e.textContent="✦ Early Access";by.parentNode.insertBefore(e,by.nextSibling)}}
 
 /* welcome screen when the code is first scanned */
@@ -48,7 +48,7 @@ function showWelcome(){
   o.querySelector(".ea-go").addEventListener("click",function(){o.classList.add("out");setTimeout(function(){o.remove();if(!document.querySelector(".ob:not([hidden]),.lp:not([hidden])"))document.body.classList.remove("ob-open")},350)});
 }
 // show it after the opening animation and on top of the sign-in screen
-if(unlockedNow)setTimeout(function(){setTimeout(showWelcome,document.getElementById("splash")&&!document.documentElement.classList.contains("nosplash")?1500:200)},0);
+if(unlockedNow)setTimeout(function(){setTimeout(showWelcome,document.getElementById("splash")&&!document.documentElement.classList.contains("nosplash")?900:200)},0);
 
 window.TilawaEarly={isEarly:isEarly,skinOn:skinOn,setSkin:function(on){LS.set("skin",on?"on":"off");applySkin()},_hash:h};
 window.addEventListener("tilawa:langchange",applySkin);
