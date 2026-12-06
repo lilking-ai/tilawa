@@ -1,7 +1,7 @@
 // Tilawa service worker: installable, loads instantly on repeat visits, and lets surahs you've
 // already opened be read offline. Audio is streamed, not cached. When the app's files change,
 // open tabs are told so they can show "Updating app" and reload.
-const VERSION = "tilawa-v20";
+const VERSION = "tilawa-v21";
 const SHELL = ["./", "index.html", "styles.css", "extras.css", "theme.css", "i18n.js", "i18n-extra.js", "app.js", "early.js", "onboarding.js", "recite.js", "ui.js", "prayer.js", "fb.js", "sync.js", "sheikh.js", "daily.js", "install.js", "content.js", "library.js", "update.js", "firebase-config.js", "manifest.webmanifest", "icons/icon-192.png"];
 const SHELL_CACHE = VERSION + "-shell";
 const DATA_CACHE = VERSION + "-data";
