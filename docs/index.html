@@ -20,43 +20,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>.nosplash #splash{display:none!important}</style>
 <script>try{var _t=+localStorage.getItem("tilawa.splashAt")||0;if(Date.now()-_t<6*3600e3){document.documentElement.classList.add("nosplash")}else{localStorage.setItem("tilawa.splashAt",String(Date.now()))}}catch(e){}</script>
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 </head>
 <body>
-<div id="maint" role="alert" style="position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at 50% 30%,#0E1E36 0%,#050A12 70%);color:#E8EEF8;text-align:center;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-y:auto">
-  <div style="max-width:460px;width:100%;padding:28px 24px;border:1px solid rgba(217,174,74,.35);border-radius:20px;background:.7)">
-    <div style="display:flex;justify-content:center;margin-bottom:6px"><svg width="72" height="72" viewBox="0 0 72 72" fill="none" stroke="#D9AE4A" stroke-width="2.4" stroke-linecap="round"><path d="M14 62V36c0-12 9-22 22-28 13 6 22 16 22 28v26"/><path d="M26 62V40c0-6 4-11 10-14 6 3 10 8 10 14v22"/></svg></div>
-    <div style="font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#D9AE4A;font-weight:700;margin-bottom:10px">Tilawa</div>
-    <div data-l="en">
-      <h1 style="font-size:24px;margin:0 0 14px;line-height:1.3">We are updating Tilawa</h1>
-      <p style="color:#E3DAC5;line-height:1.7;margin:0 0 12px">The app is closed for now while we rebrand it and fix a lot of problems that came up.</p>
-      <p style="color:#C6B388;line-height:1.7;margin:0 0 18px">Thank you for your patience. We will be back soon.</p>
-      <p style="color:#C6B388;line-height:1.7;margin:0;font-size:14px">Questions? Email us at <a href="mailto:tilawa.quran@yahoo.com" style="color:#D9AE4A;font-weight:600">tilawa.quran@yahoo.com</a></p>
-    </div>
-    <div data-l="ar" dir="rtl" hidden>
-      <h1 style="font-size:24px;margin:0 0 14px;line-height:1.3">نحن نحدّث تلاوة</h1>
-      <p style="color:#E3DAC5;line-height:1.7;margin:0 0 12px">التطبيق مغلق مؤقتًا بينما نغيّر هويته ونصلح الكثير من المشكلات التي ظهرت.</p>
-      <p style="color:#C6B388;line-height:1.7;margin:0 0 18px">شكرًا لصبركم، وسنعود قريبًا.</p>
-      <p style="color:#C6B388;line-height:1.7;margin:0;font-size:14px">للاستفسار: <a href="mailto:tilawa.quran@yahoo.com" style="color:#D9AE4A;font-weight:600">tilawa.quran@yahoo.com</a></p>
-    </div>
-    <div data-l="so" hidden>
-      <h1 style="font-size:24px;margin:0 0 14px;line-height:1.3">Waxaan cusboonaysiinaynaa Tilawa</h1>
-      <p style="color:#E3DAC5;line-height:1.7;margin:0 0 12px">App-ku hadda waa xidhan yahay inta aanu u beddelayno magaca oo aanu hagaajinayno dhibaatooyin badan oo soo ifbaxay.</p>
-      <p style="color:#C6B388;line-height:1.7;margin:0 0 18px">Mahadsanid samirkaaga. Dhowaan ayaan soo laabanaynaa.</p>
-      <p style="color:#C6B388;line-height:1.7;margin:0;font-size:14px">Su'aalo? Nala soo xiriir: <a href="mailto:tilawa.quran@yahoo.com" style="color:#D9AE4A;font-weight:600">tilawa.quran@yahoo.com</a></p>
-    </div>
-    <p style="margin:22px 0 0;font-size:13px"><a href="privacy.html" style="color:#D9AE4A">Privacy Policy</a> &middot; &copy; 2026 Tilawa. All rights reserved.</p>
-  </div>
-</div>
-<style>body.down>*:not(#maint){display:none!important}</style>
-<script>
-(function(){
-  var M=document.getElementById("maint");
-  var l=(navigator.language||"en").slice(0,2).toLowerCase();
-  if(l!=="ar"&&l!=="so")l="en";
-  M.querySelectorAll("[data-l]").forEach(function(el){ el.hidden = el.getAttribute("data-l")!==l; });
-  document.body.classList.add("down");
-})();
-</script>
+
 <div id="splash" class="splash" aria-hidden="true"><div class="sp-in"><svg class="sp-star" viewBox="0 0 200 240"><g fill="none" stroke="currentColor" stroke-linecap="round"><path stroke-width="1.6" d="M40 236V104c0-42 30-70 60-90c30 20 60 48 60 90v132"/><path stroke-width=".9" d="M54 236V108c0-33 22-56 46-72c24 16 46 39 46 72v128"/></g></svg><div class="sp-word">تلاوة</div><div class="sp-line"></div><div class="sp-by">by Sakinah<span>يعقوب</span></div></div></div>
 <div class="app">
   <header>
