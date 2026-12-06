@@ -314,3 +314,17 @@ h1,.banner h1{background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo));-
 .sh-m.bot,.sh-m.me{box-shadow:0 8px 22px rgba(0,0,0,.3)}
 .sh-m.me{background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo));color:#1A1206}
 ::selection{background:rgba(201,162,74,.35);color:var(--ink)}
+
+/* ===== Reader and home layout pass ===== */
+/* Reader: larger Arabic, roomier verses, easier reading width */
+#reader{max-width:740px;margin:0 auto;padding:0 18px}
+#reader .q,#reader .quran,#reader .arabic,#reader .ar,.rc-verse .q{font-size:clamp(26px,5.4vw,34px)!important;line-height:2.15!important}
+#reader .v,#reader .verse,#reader .ayah{padding:20px 0;border-bottom:1px solid var(--line)}
+#reader .tr,#reader .en,#reader .translation{font-size:16px!important;line-height:1.85!important;color:var(--muted)}
+#reader .vn,#reader .num{color:var(--gold-hi)}
+/* Home: clear sections with gold headings */
+#dailyVerse{margin-top:18px}
+#libraryToday{margin-top:8px}
+#libraryToday::before{content:"Reflections for today";display:block;text-align:center;font-family:"Amiri",Georgia,serif;font-size:22px;color:var(--gold-hi);margin:18px 0 0;letter-spacing:.02em}
+#libraryToday .lib{gap:16px;margin-top:12px}
+.lib-card .lib-k,.dv-k{letter-spacing:.16em}
