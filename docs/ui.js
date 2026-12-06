@@ -1,7 +1,7 @@
-/* Tilawa - opening animation ("تلاوة", by Yaqub) and the bottom tab bar on phones. Classic script. */
+/* Tilawa - opening animation ("تلاوة", by Sakinah) and the bottom tab bar on phones. Classic script. */
 (function(){
 "use strict";
-/* ---------- opening animation ("تلاوة", by Yaqub): every time the app is opened ---------- */
+/* ---------- opening animation ("تلاوة", by Sakinah): every time the app is opened ---------- */
 var sp=document.getElementById("splash");
 if(sp){
   /* plays every time the app opens; tap to skip */
@@ -12,7 +12,7 @@ if(sp){
     var gone=false;
     var hide=function(){if(gone)return;gone=true;sp.classList.add("out");setTimeout(function(){sp.remove()},950)};
     sp.addEventListener("click",hide);
-    setTimeout(hide,reduce?200:1400);
+    setTimeout(hide,reduce?150:900);
   }
 }
 var T=window.Tilawa; if(!T) return;
