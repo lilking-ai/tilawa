@@ -183,7 +183,7 @@ aside{background:var(--paper)}
 .sp-by{position:relative;font-family:"Marcellus",serif;font-size:19px;letter-spacing:.04em;text-transform:none;color:.85);animation:spBy .25s ease .6s forwards}
 .sp-by span{font-family:"Amiri Quran",Amiri,serif;font-size:22px;margin-inline-start:10px}
 .splash.out{transition:opacity .9s ease,visibility .9s}
-@media (prefers-reduced-motion:reduce){.sp-star *{animation-duration:.01s;animation-delay:0s}}
+
 .ayah-top .key,.num{font-family:"Figtree",-apple-system,sans-serif;font-weight:600;letter-spacing:0}
 .num{font-size:12px}
 .banner h1::before,.banner h1::after{transform:translateY(.28em)}
