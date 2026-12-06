@@ -12,7 +12,7 @@ if(sp){
     var gone=false;
     var hide=function(){if(gone)return;gone=true;sp.classList.add("out");setTimeout(function(){sp.remove()},950)};
     sp.addEventListener("click",hide);
-    setTimeout(hide,reduce?300:1200);
+    setTimeout(hide,1200);
   }
 }
 var T=window.Tilawa; if(!T) return;
