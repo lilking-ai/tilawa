@@ -296,3 +296,21 @@ html[data-skin=kiswah] .banner{background-image:repeating-linear-gradient(90deg,
 .dk-item{padding:12px 0;border-top:1px solid var(--line)}
 .dk-item:first-of-type{border-top:0}
 .dk-note{font-size:13px;opacity:.85}
+
+/* ===== Premium pass: black, warm gold, refined surfaces (colours and spacing only) ===== */
+:root{--gold-hi:#E9C77A;--gold-lo:#B8893A;--gold-glow:rgba(201,162,74,.18);--card-shadow:0 14px 36px rgba(0,0,0,.42);--radius-lg:20px;--radius-md:14px}
+html,body{background:var(--bg)}
+body{background:radial-gradient(1100px 560px at 50% -12%,rgba(201,162,74,.12),transparent 62%),var(--bg);-webkit-font-smoothing:antialiased}
+h1,h2,h3,.brand,.banner h1{font-family:"Amiri","Amiri Quran",Georgia,serif;letter-spacing:.01em;color:var(--ink)}
+h1,.banner h1{background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo));-webkit-background-clip:text;background-clip:text;color:transparent}
+.dv,.lib-card{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0)),var(--paper);border:1px solid rgba(201,162,74,.22);border-radius:var(--radius-lg);box-shadow:var(--card-shadow)}
+.dv-k,.lib-k{color:var(--gold-hi)}
+.dv-ref,.lib-ref{color:var(--gold-hi);opacity:.85}
+.lib-btn,.dl-btn{border-radius:var(--radius-md);border:1px solid rgba(201,162,74,.32);background:linear-gradient(180deg,#16233A,#0E1728);color:var(--ink);box-shadow:0 6px 18px rgba(0,0,0,.35);transition:transform .15s ease,border-color .2s ease}
+.lib-btn:hover,.dl-btn:hover{border-color:rgba(201,162,74,.65)}
+.lib-btn:active,.dl-btn:active{transform:scale(.98)}
+.tabbar,nav.tabbar,.bottom-nav{background:rgba(5,10,18,.82)!important;-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-top:1px solid rgba(201,162,74,.16)!important}
+.sh,.sh-head{background:linear-gradient(180deg,#0B1322,#050A12)}
+.sh-m.bot,.sh-m.me{box-shadow:0 8px 22px rgba(0,0,0,.3)}
+.sh-m.me{background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo));color:#1A1206}
+::selection{background:rgba(201,162,74,.35);color:var(--ink)}
