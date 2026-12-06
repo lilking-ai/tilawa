@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tilawa - Down (preview)</title>
+<style>
+  :root{color-scheme:dark}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#050A12;color:#E8EEF8;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden}
+  #stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 30%,#14110A 0%,#050A12 70%)}
+  /* Arch logo draws itself */
+  .arch{width:110px;height:110px;opacity:0;animation:fadeIn .6s ease .1s forwards}
+  .arch path{fill:none;stroke:url(#gold);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.4s ease .2s forwards}
+  .arch path:nth-child(2){animation-delay:.6s}
+  .arch path:nth-child(3){animation-delay:.9s;stroke-dasharray:60;stroke-dashoffset:60}
+  /* Glass cracks spread from the centre */
+  #glass{position:absolute;inset:0;pointer-events:none}
+  #glass polyline{fill:none;stroke:rgba(233,199,122,.55);stroke-width:1.4;stroke-linejoin:round;stroke-dasharray:900;stroke-dashoffset:900;animation:crack .5s ease-out forwards}
+  #glass .c1{animation-delay:1.7s}#glass .c2{animation-delay:1.8s}#glass .c3{animation-delay:1.9s}#glass .c4{animation-delay:2s}
+  #glass .c5{animation-delay:2.1s}#glass .c6{animation-delay:2.2s}#glass .c7{animation-delay:2.3s}
+  /* Shards fall away */
+  .shard{position:absolute;left:50%;top:50%;width:70px;height:70px;background:linear-gradient(135deg,rgba(233,199,122,.25),rgba(184,137,58,.05));border:1px solid rgba(233,199,122,.35);opacity:0;animation:fall 1.4s cubic-bezier(.5,0,.8,.4) 2.8s forwards}
+  .shard:nth-of-type(2){left:40%;animation-delay:2.9s}.shard:nth-of-type(3){left:60%;animation-delay:2.95s}
+  /* Message appears after the break */
+  #msg{position:absolute;max-width:440px;padding:0 24px;text-align:center;opacity:0;transform:translateY(12px);animation:rise .8s ease 3.4s forwards}
+  #msg h1{font-family:Amiri,Georgia,serif;font-size:28px;margin:0 0 12px;background:linear-gradient(180deg,#E9C77A,#B8893A);-webkit-background-clip:text;background-clip:text;color:transparent}
+  #msg p{color:#C5D1E3;line-height:1.7;margin:0 0 10px}
+  #msg a{color:#E9C77A}
+  .replay{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);padding:10px 18px;border-radius:12px;border:1px solid rgba(233,199,122,.45);background:#111C30;color:#E8EEF8;font-weight:600;cursor:pointer}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes fadeIn{to{opacity:1}}
+  @keyframes crack{to{stroke-dashoffset:0}}
+  @keyframes fall{0%{opacity:1;transform:translate(-50%,-50%) rotate(0)}100%{opacity:0;transform:translate(-50%,260vh) rotate(60deg)}}
+  @keyframes rise{to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:no-preference){}
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg class="arch" viewBox="0 0 100 100" aria-hidden="true">
+    <defs><linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9C77A"/><stop offset="1" stop-color="#B8893A"/></linearGradient></defs>
+    <path d="M18 88V50c0-22 14-38 32-46 18 8 32 24 32 46v38"/>
+    <path d="M36 88V58c0-8 5-14 14-19 9 5 14 11 14 19v30"/>
+    <path d="M30 88h40"/>
+  </svg>
+  <svg id="glass" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <polyline class="c1" points="50,50 58,38 66,34"/>
+    <polyline class="c2" points="50,50 40,40 30,42"/>
+    <polyline class="c3" points="50,50 62,60 76,62"/>
+    <polyline class="c4" points="50,50 44,62 34,70"/>
+    <polyline class="c5" points="58,38 70,24 82,22"/>
+    <polyline class="c6" points="40,40 28,28 18,26"/>
+    <polyline class="c7" points="62,60 74,74 84,80"/>
+  </svg>
+  <div class="shard"></div><div class="shard"></div><div class="shard"></div>
+  <div id="msg">
+    <h1>Tilawa is down for now</h1>
+    <p>Sorry, Tilawa is unavailable right now. We are updating the app and fixing a lot of problems that came up.</p>
+    <p>Thank you for your patience. We will be back soon.</p>
+    <p>Questions? <a href="mailto:tilawa.quran@yahoo.com">tilawa.quran@yahoo.com</a></p>
+  </div>
+</div>
+<button class="replay" onclick="location.reload()">Replay</button>
+</body>
+</html>
