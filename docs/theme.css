@@ -328,3 +328,9 @@ h1,.banner h1{background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo));-
 #libraryToday::before{content:"Reflections for today";display:block;text-align:center;font-family:"Amiri",Georgia,serif;font-size:22px;color:var(--gold-hi);margin:18px 0 0;letter-spacing:.02em}
 #libraryToday .lib{gap:16px;margin-top:12px}
 .lib-card .lib-k,.dv-k{letter-spacing:.16em}
+
+/* ===== Intro: cinematic logo reveal (light sweep across the name) ===== */
+.sp-word{position:relative;overflow:hidden}
+.sp-word::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,240,200,.55),transparent);transform:skewX(-18deg);animation:sweep .9s ease-in-out .55s forwards;pointer-events:none}
+@keyframes sweep{to{left:120%}}
+.sp-early{letter-spacing:.14em;text-transform:uppercase;font-size:12px}
