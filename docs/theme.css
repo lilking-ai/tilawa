@@ -342,3 +342,13 @@ h1,.banner h1{background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo));-
 @keyframes sMono{0%{opacity:0;transform:translate(-50%,-55%) scale(.6);letter-spacing:.4em}60%{opacity:1;transform:translate(-50%,-55%) scale(1.04)}100%{opacity:1;transform:translate(-50%,-55%) scale(1)}}
 @keyframes sFade{to{opacity:0}}
 @keyframes sSweep{to{left:120%}}
+
+/* ===== Intro, quick version (about 0.8 s) ===== */
+.sp-star *{animation:spDraw .3s ease-out 0s forwards}
+.sp-word{animation:spWrite .22s ease-out .04s forwards}
+.sp-line{animation:spLine .16s ease .18s forwards}
+.sp-by{animation:spBy .16s ease .26s forwards}
+.sp-early{animation:spBy .16s ease .34s forwards}
+#splash::before{animation:sMonoFast .4s cubic-bezier(.2,.7,.2,1) 0s forwards,sFade .2s ease .45s forwards}
+#splash::after{animation:sSweep .45s ease-in-out .12s forwards}
+@keyframes sMonoFast{0%{opacity:0;transform:translate(-50%,-55%) scale(.7)}100%{opacity:1;transform:translate(-50%,-55%) scale(1)}}
