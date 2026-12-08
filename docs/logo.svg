@@ -1,16 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" width="900" height="320">
-  <g transform="translate(10 0) scale(0.55)">
-    <rect width="512" height="512" rx="110" fill="#050A12"/>
-    <g fill="none" stroke="#E9C77A" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M118 196 C126 176 150 170 176 172 L214 150 C222 146 242 145 252 146 L298 150 C312 152 318 160 320 174 L344 176 C368 178 386 194 388 218 L392 336 C392 362 374 380 348 382 L152 384 C126 382 112 364 112 336 Z"/>
-      <path d="M262 226 C298 216 326 244 322 280 C318 316 286 334 252 326 C218 318 204 286 212 258 C218 240 236 230 262 226 Z"/>
-      <path d="M254 252 C268 246 286 258 282 274 C278 290 260 296 246 288" stroke-width="12"/>
-    </g>
-    <g fill="none" stroke="#F3DA96" stroke-width="13" stroke-linecap="round">
-      <path d="M412 100 C424 92 440 96 442 110"/><path d="M430 74 L438 58"/><path d="M458 92 L474 84"/><path d="M402 78 L392 64"/>
-    </g>
-  </g>
-  <text x="300" y="190" transform="rotate(-4 300 190)" font-family="Comic Sans MS, Chalkboard SE, Marker Felt, cursive" font-size="100" font-weight="700" fill="#E9C77A" stroke="#B8893A" stroke-width="2">Snaplight</text>
-  <text x="310" y="250" transform="rotate(-3 310 250)" font-family="Comic Sans MS, Chalkboard SE, Marker Felt, cursive" font-size="34" fill="#C9A24A">snap it, keep it!</text>
-  <path d="M300 272 C360 260 420 282 480 268 C520 260 560 274 600 266" fill="none" stroke="#B8893A" stroke-width="8" stroke-linecap="round"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" width="900" height="360"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9C77A"/><stop offset="1" stop-color="#B8893A"/></linearGradient></defs><g transform="translate(40 20) scale(0.8)"><path d="M136 400V244c0-96 72-162 120-186 48 24 120 90 120 186v156" fill="none" stroke="url(#g)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M202 400V270c0-44 28-74 54-88 26 14 54 44 54 88v130" fill="none" stroke="url(#g)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><path d="M176 400h160" fill="none" stroke="url(#g)" stroke-width="14" stroke-linecap="round"/><circle cx="256" cy="150" r="14" fill="url(#g)"/></g><text x="300" y="195" font-family="Georgia, Times New Roman, serif" font-size="110" letter-spacing="2" fill="url(#g)">Tilawa</text><text x="304" y="252" font-family="Amiri, Georgia, serif" font-size="46" fill="#C9A24A" opacity="0.9" direction="rtl">تلاوة</text><text x="306" y="300" font-family="Helvetica, Arial, sans-serif" font-size="22" letter-spacing="6" fill="#8A7A55">READ · LISTEN · LEARN</text></svg>

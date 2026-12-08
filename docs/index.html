@@ -1,638 +1,125 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tilawa — Quran Reader &amp; Reciters</title>
 <meta name="theme-color" content="#050A12">
-<title>Snaplight</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Marcellus&family=Figtree:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="extras.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tilawa">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-<style>
-  :root{color-scheme:dark;--bg:#050A12;--ink:#F4F1EA;--muted:#9AA3B2;--gold:#FFFC00;--gold2:#B3AC00;--card:#0E1626;--line:rgba(255,252,0,.22)}
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden;user-select:none}
-  button,input{font:inherit;color:inherit}
-  button{background:none;border:0;cursor:pointer}
-  .screen{position:absolute;inset:0;display:none;overflow-y:auto}
-  .screen.on{display:block}
-  .gold{background:linear-gradient(180deg,#FFF45C,#E6DF00);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .brand{font:700 20px Georgia,serif}
-  .btn{padding:14px 18px;border-radius:14px;font-weight:700;width:100%;background:linear-gradient(180deg,#FFF45C,#E6DF00);color:#1A1206}
-  .btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
-  .btn.danger{background:#2A1216;color:#FF8FA3;border:1px solid rgba(255,143,163,.3)}
-  .field{width:100%;padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--ink);outline:0;margin-bottom:12px}
-  .field:focus{border-color:var(--gold)}
-  .msg{min-height:20px;font-size:14px;color:#FF8FA3;margin:6px 0 10px;text-align:center}
-  /* Auth */
-  #auth{background:radial-gradient(circle at 50% 20%,#14110A,#050A12 70%);padding:calc(env(safe-area-inset-top,0px) + 40px) 24px 30px}
-  #auth h1{font:700 34px Georgia,serif;text-align:center;margin:10px 0 4px}
-  #auth .sub{color:var(--muted);text-align:center;margin:0 0 26px}
-  .tabs{display:flex;background:var(--card);border-radius:14px;padding:4px;margin-bottom:18px;border:1px solid var(--line)}
-  .tabs button{flex:1;padding:10px;border-radius:11px;color:var(--muted);font-weight:600}
-  .tabs button.on{background:linear-gradient(180deg,#FFF45C,#E6DF00);color:#1A1206}
-  .link{display:block;text-align:center;margin:16px auto 0;color:var(--muted);font-size:14px;text-decoration:underline}
-  /* Camera */
-  #camera{background:#000}
-  #preview{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  #overlayText{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font:800 34px/1.15 Georgia,serif;color:#fff;text-align:center;text-shadow:0 2px 14px rgba(0,0,0,.6);max-width:86%;white-space:pre-wrap;pointer-events:none;display:none}
-  #textInput{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:86%;background:transparent;border:0;outline:0;font:800 34px/1.15 Georgia,serif;color:#fff;text-align:center;text-shadow:0 2px 14px rgba(0,0,0,.6);display:none}
-  .top{position:absolute;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 10px;display:flex;justify-content:space-between;align-items:center;z-index:5}
-  .chip{width:42px;height:42px;border-radius:50%;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-  .colors{position:absolute;right:12px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:5}
-  .swatch{width:26px;height:26px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.4)}
-  .filters{position:absolute;left:0;right:0;bottom:158px;display:flex;gap:8px;overflow-x:auto;padding:0 14px;z-index:5;scrollbar-width:none}
-  .filters::-webkit-scrollbar{display:none}
-  .pill{flex:0 0 auto;padding:7px 14px;border-radius:999px;background:rgba(0,0,0,.45);font-size:13px;font-weight:600;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-  .pill.on{background:linear-gradient(180deg,#FFF45C,#E6DF00);color:#1A1206}
-  .shutter{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);transform:translateX(-50%);width:82px;height:82px;border-radius:50%;border:5px solid #fff;background:rgba(255,255,255,.08);z-index:5}
-  .shutter::after{content:"";position:absolute;inset:8px;border-radius:50%;background:#fff;transition:transform .12s}
-  .shutter:active::after{transform:scale(.88)}
-  .side{position:absolute;left:18px;bottom:calc(env(safe-area-inset-bottom,0px) + 104px);z-index:5;width:54px;height:54px;border-radius:50%;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center}
-  .storyToggle{position:absolute;right:18px;bottom:calc(env(safe-area-inset-bottom,0px) + 104px);z-index:5;padding:10px 14px;border-radius:999px;background:rgba(0,0,0,.45);font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px}
-  .dot{width:10px;height:10px;border-radius:50%;border:2px solid #fff}
-  .storyToggle.on .dot{background:var(--gold);border-color:var(--gold)}
-  #camMsg{position:absolute;left:0;right:0;top:45%;text-align:center;color:var(--muted);padding:0 30px;font-size:14px;z-index:4}
-  /* Review */
-  #review{background:#000}
-  #review img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
-  .actions{position:absolute;left:0;right:0;bottom:0;padding:16px 16px calc(env(safe-area-inset-bottom,0px) + 18px);background:linear-gradient(180deg,transparent,rgba(5,10,18,.92) 35%);display:grid;grid-template-columns:1fr 1fr;gap:10px;z-index:6}
-  .actions .wide{grid-column:1 / -1}
-  /* Stories / Memories lists */
-  .page{background:linear-gradient(180deg,#0B1322,var(--bg));padding:calc(env(safe-area-inset-top,0px) + 18px) 18px 110px;min-height:100%}
-  .page h1{font:700 30px Georgia,serif;margin:6px 0 16px}
-  .bubble{display:flex;align-items:center;gap:14px;padding:12px;border-radius:18px;background:var(--card);border:1px solid var(--line);margin-bottom:12px;width:100%;text-align:left}
-  .bubble img{width:62px;height:62px;border-radius:14px;object-fit:cover;border:2px solid var(--gold)}
-  .bubble .t{font-weight:700}
-  .bubble .s{color:var(--muted);font-size:13px;margin-top:3px}
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-  .grid button{aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:var(--card);border:1px solid var(--line);padding:0}
-  .grid img{width:100%;height:100%;object-fit:cover;display:block}
-  .empty{color:var(--muted);text-align:center;margin-top:70px;line-height:1.7}
-  .head{display:flex;justify-content:space-between;align-items:center}
-  /* Viewer */
-  #viewer{background:#000}
-  #viewer img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-  .bars{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);left:10px;right:10px;display:flex;gap:4px;z-index:6}
-  .bars div{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden}
-  .bars div i{display:block;height:100%;width:0;background:#fff}
-  .viewhead{position:absolute;top:calc(env(safe-area-inset-top,0px) + 22px);left:14px;right:14px;display:flex;justify-content:space-between;align-items:center;z-index:6}
-  .tap{position:absolute;top:0;bottom:0;width:50%;z-index:5}
-  .memBar{position:absolute;left:0;right:0;bottom:0;padding:14px 16px calc(env(safe-area-inset-bottom,0px) + 18px);display:grid;grid-template-columns:1fr 1fr;gap:10px;background:linear-gradient(180deg,transparent,rgba(5,10,18,.92) 35%);z-index:6}
-  /* Bottom nav */
-  .nav{position:absolute;left:0;right:0;bottom:0;height:calc(env(safe-area-inset-bottom,0px) + 70px);padding-bottom:env(safe-area-inset-bottom,0px);display:flex;justify-content:space-around;align-items:center;background:rgba(5,10,18,.86);border-top:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);z-index:10}
-  .nav button{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--muted);min-width:64px}
-  .nav button.on{color:var(--gold)}
-  .nav button[disabled]{opacity:.4}
-  .toast{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 92px);transform:translateX(-50%);background:rgba(0,0,0,.8);padding:10px 16px;border-radius:999px;font-size:13px;opacity:0;transition:opacity .2s;z-index:30;pointer-events:none;white-space:nowrap}
-  .toast.on{opacity:1}
-  .rule{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;line-height:1.6;font-size:14px;color:#D9DEE8}
-  .rule b{color:var(--gold)}
-  .agree{display:flex;gap:10px;align-items:flex-start;margin:18px 0;color:var(--muted);font-size:14px;line-height:1.5}
-  .agree input{margin-top:3px;width:18px;height:18px;accent-color:#E6DF00}
-  .sub{color:var(--muted);margin:0 0 16px}
-  .pcard{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
-  .pav{width:88px;height:98px;flex:0 0 auto}
-  .pav svg{width:100%;height:100%}
-  .pname{font-weight:700;font-size:18px;word-break:break-word}
-  .psub{color:var(--muted);font-size:13px;word-break:break-all}
-  .pstats{display:flex;gap:10px;margin-bottom:18px}
-  .pstats div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
-  .pstats b{display:block;font-size:22px}
-  .pstats span{color:var(--muted);font-size:12px}
-  .bl{display:block;margin:14px 0 8px;color:var(--muted);font-size:13px;font-weight:600}
-  .chips{display:flex;gap:8px;flex-wrap:wrap}
-  .chips button{padding:8px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13px}
-  .chips button.on{border-color:#FFFC00;color:#FFFC00}
-  .swatches{display:flex;gap:10px;flex-wrap:wrap}
-  .swatches button{width:34px;height:34px;border-radius:50%;border:2px solid transparent;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
-  .swatches button.on{border-color:#fff;box-shadow:0 0 0 3px rgba(255,252,0,.6)}
-  .phead{position:relative;display:flex;justify-content:space-between;align-items:flex-end;min-height:250px;padding:calc(env(safe-area-inset-top,0px) + 58px) 18px 0 22px;overflow:hidden;background:radial-gradient(circle at 78% 42%,rgba(255,252,0,.22),transparent 58%),linear-gradient(180deg,#14140A 0%,#050A12 100%);border-bottom:1px solid var(--line)}
-  .pinfo{padding-bottom:22px;max-width:55%}
-  .pname{font:800 26px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:#fff;word-break:break-word}
-  .psub{color:var(--muted);font-size:14px;margin-top:2px;word-break:break-all}
-  .phead .pstats{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
-  .phead .pstats div{padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);flex:none}
-  .phead .pstats b{display:inline;font-size:15px;color:#fff;margin-right:6px}
-  .phead .pstats span{color:var(--muted);font-size:12px}
-  .pav{width:150px;height:186px;flex:0 0 auto;margin-right:-4px;filter:drop-shadow(0 12px 24px rgba(0,0,0,.45))}
-  .pav svg{width:100%;height:100%;display:block}
-  .pbody{padding:20px 18px 0}
-  .sect{font:800 19px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0 0 2px;color:#fff}
-  .nav button.on::after{content:"";width:5px;height:5px;border-radius:50%;background:#FFFC00;margin-top:1px}
-  .nav button{position:relative}
-  .nav button svg{width:24px;height:24px}
-  /* Intro */
-  #intro{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,#14110A,#050A12 70%);animation:introOut .35s ease .75s forwards}
-  #intro b{font:800 96px Georgia,serif;background:linear-gradient(180deg,#FFF45C,#E6DF00 60%,#7A7600);-webkit-background-clip:text;background-clip:text;color:transparent;transform:scale(.7);opacity:0;animation:pop .45s cubic-bezier(.2,.7,.2,1) forwards;position:relative;overflow:hidden}
-  #intro b::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,240,200,.5),transparent);transform:skewX(-18deg);animation:sweep .4s ease-in-out .3s forwards}
-  @keyframes pop{to{transform:scale(1);opacity:1}}
-  @keyframes sweep{to{left:120%}}
-  @keyframes introOut{to{opacity:0;visibility:hidden}}
-</style>
 </head>
 <body>
-<div id="intro"><b>S</b></div>
-<div id="app" style="position:fixed;inset:0">
 
-  <!-- Log in / sign up -->
-  <section id="auth" class="screen">
-    <h1 class="gold">Snaplight</h1>
-    <p class="sub">Snap your moments. Keep what matters.</p>
-    <div class="tabs"><button id="tabIn" class="on">Log in</button><button id="tabUp">Sign up</button></div>
-    <input class="field" id="name" placeholder="Your name" autocomplete="name" hidden>
-    <input class="field" id="email" type="email" placeholder="Email" autocomplete="email">
-    <input class="field" id="pass" type="password" placeholder="Password (6+ characters)" autocomplete="current-password">
-    <div class="msg" id="authMsg"></div>
-    <button class="btn" id="authGo">Log in</button>
-  </section>
-
-  <!-- Rules and agreement (required before using the app) -->
-  <section id="rules" class="screen">
-    <div class="page" style="padding-bottom:40px">
-      <h1 class="gold">Before you start</h1>
-      <p class="sub">Please read and agree to these rules.</p>
-      <div class="rule"><b>Be respectful.</b> Don't post photos or text that bully, threaten, or harass anyone.</div>
-      <div class="rule"><b>Only share what you own or have permission to share.</b> Don't post other people's private photos.</div>
-      <div class="rule"><b>No nudity, violence, or hate.</b> Keep everything suitable for all ages.</div>
-      <div class="rule"><b>Stories disappear after 24 hours.</b> Photos you save stay on this device until you delete them.</div>
-      <div class="rule"><b>Your privacy.</b> We keep your name and email so you can sign in. Your photos stay on your device, and you can delete them any time from Memories. We don't sell your data.</div>
-      <label class="agree"><input type="checkbox" id="agree"> <span>I have read the rules and privacy policy, and I agree to them.</span></label>
-      <button class="btn" id="agreeGo" disabled>Agree and continue</button>
-      <button class="link" id="rulesOut">Sign out</button>
+<div id="splash" class="splash" aria-hidden="true"><div class="sp-in"><svg class="sp-star" viewBox="0 0 200 240"><g fill="none" stroke="currentColor" stroke-linecap="round"><path stroke-width="1.6" d="M40 236V104c0-42 30-70 60-90c30 20 60 48 60 90v132"/><path stroke-width=".9" d="M54 236V108c0-33 22-56 46-72c24 16 46 39 46 72v128"/></g></svg><div class="sp-word">تلاوة</div><div class="sp-line"></div><div class="sp-by">by Sakinah Daily<span>يعقوب</span></div></div></div>
+<div class="app">
+  <header>
+    <button class="iconbtn mobile-only" id="openLeft" aria-label="Surahs"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+    <div class="brand">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><path stroke-width="1.7" d="M5 22.5V11.2c0-3.7 3.1-6.5 7-8.8 3.9 2.3 7 5.1 7 8.8v11.3"/><path stroke-width="1.1" d="M8.6 22.5V11.8c0-2.2 1.5-3.9 3.4-5.2 1.9 1.3 3.4 3 3.4 5.2v10.7"/></svg>
+      <span>Tilawa</span><span class="sub">تلاوة</span>
     </div>
-  </section>
+    <button class="pill" id="langBtn" aria-label="Language">EN</button>
+    <button class="iconbtn" id="themeBtn" aria-label="Theme"></button>
+    <button class="pill acct" id="acctBtn" hidden></button>
+    <button class="iconbtn" id="settingsBtn" aria-label="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></button>
+    <button class="iconbtn mobile-only" id="openRight" aria-label="Reciters"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0014 0M12 17v5"/></svg></button>
+  </header>
 
-  <!-- Camera -->
-  <section id="camera" class="screen">
-    <video id="preview" playsinline muted autoplay></video>
-    <div class="top">
-      <button class="chip" id="flipBtn" aria-label="Flip camera"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 7h11l-3-3M20 17H9l3 3"/></svg></button>
-      <div class="brand gold">Snaplight</div>
-      <button class="chip" id="uploadBtn" aria-label="Upload a photo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg></button>
+  <aside id="left">
+    <div class="panel-head">
+      <div class="tabs"><button id="tabSurahs" class="on" data-i18n="surahs"></button><button id="tabBm"><span data-i18n="bookmarks"></span> <span id="bmCount"></span></button></div>
+      <div class="search" id="surahSearchWrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="surahSearch" type="search" autocomplete="off"></div>
     </div>
-    <div id="camMsg" hidden></div>
-    <div id="overlayText"></div>
-    <input id="textInput" maxlength="80" placeholder="Type something" aria-label="Text on photo">
-    <div class="colors" id="colors"></div>
-    <div class="filters" id="filters"></div>
-    <button class="shutter" id="shutter" aria-label="Take photo"></button>
-    <button class="side" id="textBtn" aria-label="Add text"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M5 6h14M12 6v14"/></svg></button>
-    <input type="file" id="fileIn" accept="image/*" hidden>
-  </section>
+    <div class="list" id="surahList"></div>
+    <div class="list" id="bmList" hidden></div>
+  </aside>
 
-  <!-- Review: save, send, post to story, or delete -->
-  <section id="review" class="screen">
-    <img id="rimg" alt="">
-    <div class="actions">
-      <button class="btn" id="rSave">Save</button>
-      <button class="btn ghost" id="rSend">Send</button>
-      <button class="btn ghost wide" id="rStory">Add to my story</button>
-      <button class="btn danger wide" id="rDelete">Delete</button>
+  <main id="main"><div id="dailyVerse" class="dv" aria-live="polite"></div><div id="libraryToday"></div><div class="reader" id="reader"></div></main>
+
+  <aside id="right">
+    <div class="panel-head">
+      <div class="panel-title"><span data-i18n="reciters"></span><span class="count" id="recCount"></span></div>
+      <div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="recSearch" type="search" autocomplete="off"></div>
+      <div class="tabs"><button id="tabAll" class="on" data-i18n="all"></button><button id="tabFav" data-i18n="favorites"></button></div>
     </div>
-  </section>
+    <div class="list" id="recList"></div>
+  </aside>
+</div>
+<div class="scrim" id="scrim"></div>
 
-  <!-- Memories -->
-  <section id="memories" class="screen">
-    <div class="page">
-      <div class="head"><h1 class="gold" style="margin:6px 0 16px">Memories</h1><div style="display:flex;gap:14px"><button class="link" id="resetApp" style="margin:0;font-size:13px">Reset</button><button class="link" id="signOut" style="margin:0;font-size:13px">Sign out</button></div></div>
-      <div class="grid" id="memGrid"></div>
-      <div class="empty" id="memEmpty" hidden>No saved photos yet.<br>Take a photo and tap Save.</div>
-    </div>
-  </section>
-
-  <!-- Profile: header with big avatar, stats and the outfit builder -->
-  <section id="profile" class="screen">
-    <div class="page" style="padding:0 0 120px;background:#050A12">
-      <div class="phead">
-        <div class="pinfo">
-          <h1 id="pName" class="pname">Your name</h1>
-          <div id="pEmail" class="psub"></div>
-          <div class="pstats"><div><b id="pMem">0</b><span>Memories</span></div><div><b id="pSto">0</b><span>Stories</span></div></div>
-        </div>
-        <div id="pAvatar" class="pav"></div>
-      </div>
-      <div class="pbody">
-        <h2 class="sect">Your avatar</h2>
-        <p class="sub">Tap any option. It saves on this phone.</p>
-        <div id="builder"></div>
-        <button class="link" id="pSignOut">Sign out</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- Stories -->
-  <section id="stories" class="screen">
-    <div class="page">
-      <h1 class="gold">Stories</h1>
-      <div id="storyList"></div>
-      <div class="empty" id="storyEmpty" hidden>No stories yet.<br>Add a photo to your story and it will show here for 24 hours.</div>
-    </div>
-  </section>
-
-  <!-- Viewer (stories and memories) -->
-  <section id="viewer" class="screen">
-    <div class="bars" id="bars"></div>
-    <div class="viewhead"><span class="brand gold" style="font-size:16px">Snaplight</span><button class="chip" id="closeView" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-    <img id="vimg" alt="">
-    <div class="tap" style="left:0" id="tapPrev"></div>
-    <div class="tap" style="right:0" id="tapNext"></div>
-    <div class="memBar" id="memBar" hidden>
-      <button class="btn ghost" id="mSend">Send</button>
-      <button class="btn danger" id="mDelete">Delete</button>
-    </div>
-  </section>
-
-  <nav class="nav" id="nav" hidden>
-    <button id="navChat" disabled><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1.1-4.6A8 8 0 1121 12z"/></svg>Chat</button>
-    <button id="navMem"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 15l5-4 4 3 3-2 6 5"/></svg>Memories</button>
-    <button id="navCam" class="on"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="3"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l1.5-2.5h5L16 7"/></svg>Camera</button>
-    <button id="navStories"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M7.5 12h9"/></svg>Stories</button>
-    <button id="navProfile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Profile</button>
-  </nav>
-  <div class="toast" id="toast"></div>
+<div class="pop" id="acctPop">
+  <div class="acct-head"><img id="acctImg" alt="" referrerpolicy="no-referrer"><div><b id="acctName"></b><div class="muted" id="acctEmail"></div></div></div>
+  <div class="sync-note"><span class="dot" id="syncDot"></span><span id="syncText"></span></div>
+  <button class="btn ghost wide" id="signOutBtn" data-i18n="signOut"></button>
 </div>
 
-<script type="module">
-  import { getApp, SDK, configured } from "./fb.js";
+<div class="pop" id="settings">
+  <label data-i18n="translation"></label>
+  <select id="trSel"></select>
+  <label data-i18n="layout"></label>
+  <div class="row"><button id="layCards" data-i18n="withTr"></button><button id="layFlow" data-i18n="mushaf"></button></div>
+  <label data-i18n="fontSize"></label>
+  <div class="row"><button id="fsDown">A−</button><button id="fsReset">A</button><button id="fsUp">A+</button></div>
+  <label data-i18n="verseReciter"></label>
+  <select id="verseSel"></select>
+  <label data-i18n="follow"></label>
+  <div class="row"><button id="followOn" data-i18n="on"></button><button id="followOff" data-i18n="off"></button></div>
+</div>
 
-  const $ = (id) => document.getElementById(id);
-  const DB = "tilawa-snap", DAY = 24*3600e3;
-  const COLORS = ["#FFFFFF","#FFFC00","#FF5C7A","#5CE1E6","#7CFF8B","#111111"];
-  const FILTER_NAMES = ["Original","Warm","Cool","Mono","Noir","Vintage","Vivid","Dusk","Bright","Fade"];
-  const FILTERS = [
-    ["Original",""],["Warm","sepia(.25) saturate(1.2)"],["Cool","hue-rotate(-12deg) saturate(1.1) brightness(1.03)"],
-    ["Mono","grayscale(1) contrast(1.1)"],["Noir","grayscale(1) contrast(1.35) brightness(.95)"],["Vintage","sepia(.5) contrast(.9) brightness(1.05)"],
-    ["Vivid","saturate(1.6) contrast(1.1)"],["Dusk","contrast(1.1) brightness(.92) saturate(.85)"],["Bright","brightness(1.12) contrast(.95)"],["Fade","contrast(.85) brightness(1.08) saturate(.7)"]
-  ];
-  const S = { uid: null, facing: "environment", stream: null, color: "#FFFFFF", filter: "", text: "", pending: null, viewing: [], vi: 0, timer: null, mode: "stories", current: null, authMode: "in", auth: null, fa: null };
+<div class="player" id="player">
+  <div class="np">
+    <div class="disc" id="npDisc">۱</div>
+    <div class="t"><b id="npTitle"></b><span class="muted" id="npSub"></span></div>
+  </div>
+  <div class="ctrl">
+    <div class="btns">
+      <button class="iconbtn" id="prevBtn" aria-label="Previous"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+      <button class="play" id="playBtn" aria-label="Play"></button>
+      <button class="iconbtn" id="nextBtn" aria-label="Next"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+    </div>
+    <div class="seek"><span id="tCur">0:00</span><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Seek"><span id="tDur">0:00</span></div>
+  </div>
+  <div class="extra">
+    <button class="tog" id="speedBtn" title="Speed">1×</button>
+    <button class="tog" id="repeatBtn" title="Repeat"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 013-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 01-3 3H3"/></svg></button>
+    <button class="tog" id="autoBtn" title="Autoplay next"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 4l10 8-10 8zM19 5v14"/></svg></button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
 
-  function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("on"),1800); }
-
-  /* ---------- storage (IndexedDB) ---------- */
-  function openDB(){ return new Promise((res,rej)=>{ const r=indexedDB.open(DB,2); r.onupgradeneeded=()=>{ const db=r.result; if(!db.objectStoreNames.contains("stories")) db.createObjectStore("stories",{keyPath:"id"}); if(!db.objectStoreNames.contains("memories")) db.createObjectStore("memories",{keyPath:"id"}); }; r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }); }
-  async function put(store, obj){ const db=await openDB(); return new Promise((res,rej)=>{ const tx=db.transaction(store,"readwrite"); tx.objectStore(store).put(obj); tx.oncomplete=res; tx.onerror=()=>rej(tx.error); }); }
-  async function del(store, id){ const db=await openDB(); return new Promise((res,rej)=>{ const tx=db.transaction(store,"readwrite"); tx.objectStore(store).delete(id); tx.oncomplete=res; tx.onerror=()=>rej(tx.error); }); }
-  async function all(store){ const db=await openDB(); return new Promise((res,rej)=>{ const q=db.transaction(store,"readonly").objectStore(store).getAll(); q.onsuccess=()=>res(q.result||[]); q.onerror=()=>rej(q.error); }); }
-  async function purgeStories(){ const now=Date.now(); const list=await all("stories"); for(const s of list){ if(now-s.t>DAY) await del("stories", s.id); } }
-
-  /* ---------- sign in (Firebase Auth) ---------- */
-  async function loadAuth(){
-    if(!configured){ window.__authErr = "the Firebase settings are missing"; return null; }
-    try{
-      const app = await getApp();
-      const m = await import(`${SDK}/firebase-auth.js`);
-      const auth = m.getAuth(app);
-      S.fa = m;
-      S.auth = auth;
-      return auth;
-    }catch(e){ console.warn("Auth unavailable", e); window.__authErr = (e && (e.code || e.message)) || "unknown error"; return null; }
-  }
-  function setAuthMode(mode){
-    S.authMode = mode;
-    $("tabIn").classList.toggle("on", mode==="in"); $("tabUp").classList.toggle("on", mode==="up");
-    $("name").hidden = mode!=="up";
-    $("authGo").textContent = mode==="in" ? "Log in" : "Create account";
-    $("authMsg").textContent = "";
-  }
-  function friendlyError(e){
-    const c = (e && e.code) || "";
-    if(c.includes("invalid-credential")||c.includes("wrong-password")||c.includes("user-not-found")) return "Email or password is not right.";
-    if(c.includes("email-already-in-use")) return "That email already has an account. Try logging in.";
-    if(c.includes("invalid-email")) return "Please enter a valid email.";
-    if(c.includes("weak-password")) return "Password needs at least 6 characters.";
-    if(c.includes("operation-not-allowed")) return "Email sign-in is turned off in Firebase (Authentication → Sign-in method).";
-    if(c.includes("unauthorized-domain")) return "This website is not allowed in Firebase yet (Authentication → Settings → Authorized domains).";
-    if(c.includes("network")) return "No connection. Check your internet and try again.";
-    return "Something went wrong. Please try again.";
-  }
-  async function submitAuth(){
-    const email=$("email").value.trim(), pass=$("pass").value;
-    $("authMsg").textContent="";
-    if(!S.auth){ $("authMsg").textContent="Accounts are not set up yet. Continue without an account for now."; return; }
-    if(!email || pass.length<6){ $("authMsg").textContent="Enter your email and a password of 6+ characters."; return; }
-    $("authGo").disabled=true;
-    try{
-      if(S.authMode==="up"){
-        const cred = await S.fa.createUserWithEmailAndPassword(S.auth, email, pass);
-        const nm = $("name").value.trim(); if(nm) await S.fa.updateProfile(cred.user, {displayName: nm});
-      } else {
-        await S.fa.signInWithEmailAndPassword(S.auth, email, pass);
-      }
-    }catch(e){ $("authMsg").textContent = friendlyError(e); }
-    finally{ $("authGo").disabled=false; }
-  }
-  function enterApp(uid){
-    S.uid = uid; AVT = loadAvatar();
-    $("nav").hidden=false;
-    show("camera");
-    purgeStories();
-  }
-  function signOutNow(){
-    if(S.auth && S.fa) S.fa.signOut(S.auth);
-    S.uid=null; stopCam(); show("auth");
-  }
-
-  /* ---------- camera ---------- */
-  function startCam(){
-    stopCam();
-    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ camFail(); return; }
-    navigator.mediaDevices.getUserMedia({video:{facingMode:S.facing},audio:false}).then(s=>{
-      S.stream=s; $("preview").srcObject=s; $("preview").style.display="block"; $("camMsg").hidden=true;
-    }).catch(camFail);
-  }
-  function stopCam(){ if(S.stream){ S.stream.getTracks().forEach(t=>t.stop()); S.stream=null; } }
-  function camFail(){ $("camMsg").hidden=false; $("camMsg").textContent="Camera is not available. Tap the upload button to pick a photo."; $("preview").style.display="none"; }
-
-  const clamp = v => v < 0 ? 0 : v > 255 ? 255 : v;
-  const lum = (r,g,b) => 0.3*r + 0.59*g + 0.11*b;
-  const FX = {
-    Warm:    (r,g,b) => [clamp(r*1.08+10), clamp(g*1.02), clamp(b*0.9)],
-    Cool:    (r,g,b) => [clamp(r*0.92), clamp(g*1.0), clamp(b*1.1+8)],
-    Mono:    (r,g,b) => { const y=lum(r,g,b); return [y,y,y]; },
-    Noir:    (r,g,b) => { const y=clamp((lum(r,g,b)-128)*1.35+128)*0.95; return [y,y,y]; },
-    Vintage: (r,g,b) => { const sr=clamp(.393*r+.769*g+.189*b), sg=clamp(.349*r+.686*g+.168*b), sb=clamp(.272*r+.534*g+.131*b);
-                          return [clamp((sr*.6+r*.4-128)*.9+128), clamp((sg*.6+g*.4-128)*.9+128), clamp((sb*.6+b*.4-128)*.9+128)]; },
-    Vivid:   (r,g,b) => { const y=lum(r,g,b); return [clamp(y+(r-y)*1.6), clamp(y+(g-y)*1.6), clamp(y+(b-y)*1.6)]; },
-    Dusk:    (r,g,b) => { const y=lum(r,g,b); const s=(c)=>y+(c-y)*0.85; return [clamp((s(r)-128)*1.1+128)*0.92, clamp((s(g)-128)*1.1+128)*0.92, clamp((s(b)-128)*1.1+128)*0.92]; },
-    Bright:  (r,g,b) => [clamp((r*1.12-128)*0.95+128), clamp((g*1.12-128)*0.95+128), clamp((b*1.12-128)*0.95+128)],
-    Fade:    (r,g,b) => { const y=lum(r,g,b); const s=(c)=>y+(c-y)*0.7; return [clamp(((s(r)-128)*0.85+128)*1.08), clamp(((s(g)-128)*0.85+128)*1.08), clamp(((s(b)-128)*0.85+128)*1.08)]; }
-  };
-  function applyFilter(ctx, w, h, name){
-    if(!name || !FX[name]) return;
-    const img = ctx.getImageData(0,0,w,h), d = img.data, f = FX[name];
-    for(let i=0;i<d.length;i+=4){ const o=f(d[i],d[i+1],d[i+2]); d[i]=o[0]; d[i+1]=o[1]; d[i+2]=o[2]; }
-    ctx.putImageData(img,0,0);
-  }
-  function wrap(ctx, text, max){ const words=text.split(/\s+/); const lines=[]; let cur=""; words.forEach(w=>{ const t=cur?cur+" "+w:w; if(ctx.measureText(t).width>max && cur){ lines.push(cur); cur=w; } else cur=t; }); if(cur) lines.push(cur); return lines; }
-  function render(source, w, h){
-    const c=document.createElement("canvas"); c.width=w; c.height=h; const ctx=c.getContext("2d");
-    const sw=source.videoWidth||source.naturalWidth, sh=source.videoHeight||source.naturalHeight;
-    const s=Math.max(w/sw,h/sh), dw=sw*s, dh=sh*s;
-    ctx.drawImage(source,(w-dw)/2,(h-dh)/2,dw,dh);
-    applyFilter(ctx, w, h, S.filter);
-    const txt=S.text.trim();
-    if(txt){
-      const size=Math.round(w*0.085); ctx.font="800 "+size+"px Georgia, serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
-      ctx.shadowColor="rgba(0,0,0,.6)"; ctx.shadowBlur=size*0.35; ctx.shadowOffsetY=size*0.05; ctx.fillStyle=S.color;
-      const lines=wrap(ctx,txt,w*0.86); const lh=size*1.15; let y=h/2-(lines.length-1)*lh/2;
-      lines.forEach((l,i)=>ctx.fillText(l,w/2,y+i*lh));
-    }
-    return c.toDataURL("image/jpeg",0.9);
-  }
-  function takePhoto(){
-    const v=$("preview");
-    if(!S.stream || !v.videoWidth){ toast("Pick a photo instead"); $("fileIn").click(); return; }
-    const w=Math.min(1080,v.videoWidth), h=Math.round(w*v.videoHeight/v.videoWidth);
-    openReview(render(v,w,h));
-  }
-  function refreshOverlay(){ const o=$("overlayText"); o.textContent=S.text; o.style.color=S.color; o.style.display=S.text?"block":"none"; }
-
-  COLORS.forEach(c=>{ const b=document.createElement("button"); b.className="swatch"; b.style.background=c; b.setAttribute("aria-label","Text colour"); b.onclick=()=>{ S.color=c; refreshOverlay(); }; $("colors").appendChild(b); });
-  FILTERS.forEach((f,i)=>{ const b=document.createElement("button"); b.className="pill"+(i===0?" on":""); b.textContent=f[0]; b.onclick=()=>{ S.filter=f[0]; [...$("filters").children].forEach(x=>x.classList.remove("on")); b.classList.add("on"); }; $("filters").appendChild(b); });
-  $("textBtn").onclick=()=>{ const i=$("textInput"); if(i.style.display!=="block"){ i.style.display="block"; i.value=S.text; i.focus(); } else { S.text=i.value; i.style.display="none"; refreshOverlay(); } };
-  $("textInput").addEventListener("input",function(){ S.text=this.value; refreshOverlay(); });
-  $("textInput").addEventListener("keydown",function(e){ if(e.key==="Enter"){ this.style.display="none"; refreshOverlay(); } });
-  $("shutter").onclick=takePhoto;
-  $("flipBtn").onclick=()=>{ S.facing = S.facing==="environment" ? "user" : "environment"; startCam(); };
-  $("uploadBtn").onclick=()=>$("fileIn").click();
-  $("fileIn").onchange=function(){
-    const f=this.files && this.files[0]; if(!f) return;
-    const r=new FileReader();
-    r.onload=()=>{ const img=new Image(); img.onload=()=>{ const w=Math.min(1080,img.naturalWidth), h=Math.round(w*img.naturalHeight/img.naturalWidth); openReview(render(img,w,h)); }; img.src=r.result; };
-    r.readAsDataURL(f); this.value="";
-  };
-
-  /* ---------- review: save, send, story, delete ---------- */
-  function openReview(dataUrl){ S.pending=dataUrl; $("rimg").src=dataUrl; stopCam(); show("review"); }
-  async function dataUrlToFile(url, name){ const b=await (await fetch(url)).blob(); return new File([b], name, {type:"image/jpeg"}); }
-  function download(url, name){ const a=document.createElement("a"); a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove(); }
-  async function shareImage(url){
-    try{
-      const file = await dataUrlToFile(url, "tilawa-"+Date.now()+".jpg");
-      if(navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file], title:"Snaplight"}); return true; }
-      if(navigator.share){ await navigator.share({title:"Snaplight", text:"Made with Snaplight"}); return true; }
-    }catch(e){ if(e && e.name==="AbortError") return false; }
-    download(url, "tilawa-"+Date.now()+".jpg"); toast("Sharing not supported here. Photo downloaded."); return false;
-  }
-  function uniq(){ return String(Date.now())+Math.random().toString(36).slice(2,7); }
-  $("rSave").onclick=async()=>{
-    if(!S.pending) return;
-    await put("memories", {id:uniq(), uid:S.uid||"guest", t:Date.now(), img:S.pending});
-    download(S.pending, "tilawa-"+Date.now()+".jpg");
-    toast("Saved to Memories"); S.pending=null; show("camera");
-  };
-  $("rSend").onclick=()=>{ if(S.pending) shareImage(S.pending); };
-  $("rStory").onclick=async()=>{
-    if(!S.pending) return;
-    await put("stories", {id:uniq(), uid:S.uid||"guest", t:Date.now(), img:S.pending});
-    toast("Added to your story"); S.pending=null; show("camera");
-  };
-  $("rDelete").onclick=()=>{ S.pending=null; toast("Deleted"); show("camera"); };
-
-  /* ---------- memories & stories ---------- */
-  async function renderMemories(){
-    const list=(await all("memories")).filter(m=>m.uid===(S.uid||"guest")).sort((a,b)=>b.t-a.t);
-    const grid=$("memGrid"); grid.innerHTML="";
-    $("memEmpty").hidden = list.length>0;
-    list.forEach((m,i)=>{ const b=document.createElement("button"); b.innerHTML=`<img src="${m.img}" alt="">`; b.onclick=()=>openViewer(list.slice(i),"memories"); grid.appendChild(b); });
-  }
-  async function renderStories(){
-    const now=Date.now();
-    const live=(await all("stories")).filter(s=>s.uid===(S.uid||"guest") && now-s.t<DAY).sort((a,b)=>b.t-a.t);
-    const list=$("storyList"); list.innerHTML="";
-    $("storyEmpty").hidden = live.length>0;
-    live.forEach((s,i)=>{
-      const b=document.createElement("button"); b.className="bubble";
-      const mins=Math.max(1,Math.round((now-s.t)/60000)); const when= mins<60 ? mins+"m ago" : Math.round(mins/60)+"h ago";
-      b.innerHTML=`<img src="${s.img}" alt=""><div><div class="t">My story ${i+1}</div><div class="s">${when}</div></div>`;
-      b.onclick=()=>openViewer(live.slice(i),"stories"); list.appendChild(b);
-    });
-  }
-  function openViewer(items, mode){
-    S.viewing=items; S.vi=0; S.mode=mode;
-    const bars=$("bars"); bars.innerHTML=""; items.forEach(()=>{ const d=document.createElement("div"); d.appendChild(document.createElement("i")); bars.appendChild(d); });
-    $("memBar").hidden = mode!=="memories";
-    show("viewer"); play();
-  }
-  function play(){
-    clearTimeout(S.timer);
-    const items=S.viewing;
-    if(S.vi>=items.length || items.length===0){ show(S.mode==="memories"?"memories":"stories"); return; }
-    if(S.vi<0) S.vi=0;
-    S.current=items[S.vi];
-    $("vimg").src=S.current.img;
-    const bars=$("bars").children;
-    for(let i=0;i<bars.length;i++){ const f=bars[i].firstChild; f.style.transition="none"; f.style.width = i<S.vi?"100%":"0"; }
-    const cur=bars[S.vi].firstChild;
-    if(S.mode==="stories"){
-      requestAnimationFrame(()=>requestAnimationFrame(()=>{ cur.style.transition="width 5s linear"; cur.style.width="100%"; }));
-      S.timer=setTimeout(()=>{ S.vi++; play(); },5000);
-    } else {
-      cur.style.width="100%";
-    }
-  }
-  $("tapNext").onclick=()=>{ S.vi++; play(); };
-  $("tapPrev").onclick=()=>{ S.vi=Math.max(0,S.vi-1); play(); };
-  $("closeView").onclick=()=>{ clearTimeout(S.timer); show(S.mode==="memories"?"memories":"stories"); };
-  $("mSend").onclick=()=>{ if(S.current) shareImage(S.current.img); };
-  $("mDelete").onclick=async()=>{
-    if(!S.current) return;
-    if(!confirm("Delete this photo from Memories?")) return;
-    await del("memories", S.current.id);
-    toast("Deleted"); S.viewing=S.viewing.filter(x=>x.id!==S.current.id);
-    if(!S.viewing.length){ show("memories"); } else { if(S.vi>=S.viewing.length) S.vi=S.viewing.length-1; play(); }
-  };
-
-  /* ---------- navigation ---------- */
-  function show(name){
-    ["auth","rules","camera","review","memories","stories","viewer","profile"].forEach(n=>$(n).classList.toggle("on", n===name));
-    $("nav").hidden = name==="auth" || name==="review" || name==="viewer";
-    $("navCam").classList.toggle("on", name==="camera");
-    $("navMem").classList.toggle("on", name==="memories");
-    $("navStories").classList.toggle("on", name==="stories");
-    $("navProfile").classList.toggle("on", name==="profile");
-    if(name==="camera"){ startCam(); }
-    if(name!=="camera") stopCam();
-    if(name==="memories") renderMemories();
-    if(name==="stories") renderStories();
-    if(name==="profile") renderProfile();
-  }
-  $("navCam").onclick=()=>show("camera");
-  $("navMem").onclick=()=>show("memories");
-  $("navStories").onclick=()=>show("stories");
-  $("navProfile").onclick=()=>show("profile");
-  $("pSignOut").onclick=signOutNow;
-  $("signOut").onclick=signOutNow;
-
-  /* ---------- auth screen wiring ---------- */
-  $("tabIn").onclick=()=>setAuthMode("in");
-  $("tabUp").onclick=()=>setAuthMode("up");
-  $("authGo").onclick=submitAuth;
-  $("pass").addEventListener("keydown",e=>{ if(e.key==="Enter") submitAuth(); });
-
-  /* ---------- avatar (Bitmoji-style, drawn in code) ---------- */
-  const AV = {
-    skin: ["#F9DCC0","#F1C49A","#D9A072","#B47A4E","#8A5532","#5C3820"],
-    hair: ["Short","Side part","Long","Bun","Curly","Buzz"],
-    hairColor: ["#1B1B1B","#5B3A24","#D9A441","#B5B5B5","#E8553D","#2E6BD6"],
-    outfit: ["Hoodie","Tee","Jacket","Dress","Sweater"],
-    outfitColor: ["#FFFC00","#1E90FF","#FF4D6D","#FFFFFF","#2B2B2B","#7CFF8B"],
-    acc: ["None","Beanie","Glasses"]
-  };
-  const AV_DEFAULT = {skin:1, hair:0, hairColor:0, outfit:0, outfitColor:0, acc:0};
-  let AVT = {...AV_DEFAULT};
-  function avKey(){ return "snaplight.avatar." + (S.uid || "guest"); }
-  function loadAvatar(){ try{ return Object.assign({}, AV_DEFAULT, JSON.parse(localStorage.getItem(avKey()) || "{}")); }catch(e){ return {...AV_DEFAULT}; } }
-  function saveAvatar(){ try{ localStorage.setItem(avKey(), JSON.stringify(AVT)); }catch(e){} }
-  function avatarSVG(a){
-    const sk = AV.skin[a.skin], hc = AV.hairColor[a.hairColor], oc = AV.outfitColor[a.outfitColor];
-    const shade = "rgba(0,0,0,.14)";
-    const hairBack = a.hair===2 ? `<path d="M56 100 Q48 180 62 200 L138 200 Q152 180 144 100 Z" fill="${hc}"/>`
-                   : a.hair===3 ? `<circle cx="100" cy="30" r="15" fill="${hc}"/>` : "";
-    const body = [
-      `<path d="M36 240 Q40 168 100 158 Q160 168 164 240 Z" fill="${oc}"/><path d="M82 160 Q100 180 118 160" fill="none" stroke="#111" stroke-width="3"/><path d="M92 186 L92 214 M108 186 L108 214" stroke="${shade}" stroke-width="3" stroke-linecap="round"/>`,
-      `<path d="M40 240 Q42 168 100 158 Q158 168 160 240 Z" fill="${oc}"/><path d="M84 158 Q100 172 116 158" fill="none" stroke="#111" stroke-width="3"/>`,
-      `<path d="M36 240 Q40 168 100 158 Q160 168 164 240 Z" fill="${oc}"/><path d="M100 158 L100 240" stroke="#111" stroke-width="3"/><path d="M82 158 L100 188 L118 158" fill="none" stroke="#111" stroke-width="3"/>`,
-      `<path d="M64 240 Q72 168 100 158 Q128 168 136 240 Z" fill="${oc}"/><path d="M84 158 Q100 170 116 158" fill="none" stroke="#111" stroke-width="3"/>`,
-      `<path d="M40 240 Q42 168 100 158 Q158 168 160 240 Z" fill="${oc}"/><path d="M80 158 Q100 174 120 158" fill="${oc}" stroke="#111" stroke-width="2"/><path d="M58 198 Q100 210 142 198" fill="none" stroke="${shade}" stroke-width="5" stroke-linecap="round"/>`
-    ][a.outfit];
-    const hairFront = [
-      `<path d="M56 92 Q54 42 100 38 Q146 42 144 92 Q134 68 100 66 Q66 68 56 92Z" fill="${hc}"/>`,
-      `<path d="M56 96 Q50 42 100 38 Q152 44 144 96 Q134 72 118 70 Q106 84 94 72 Q74 74 62 92 Z" fill="${hc}"/>`,
-      `<path d="M54 102 Q48 40 100 36 Q152 40 146 102 L142 130 Q128 76 100 74 Q72 76 58 130 Z" fill="${hc}"/>`,
-      `<path d="M56 92 Q54 42 100 38 Q146 42 144 92 Q134 68 100 66 Q66 68 56 92Z" fill="${hc}"/>`,
-      [[62,74],[72,56],[86,46],[102,42],[118,46],[132,56],[142,74]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="13" fill="${hc}"/>`).join(""),
-      `<path d="M60 86 Q60 50 100 48 Q140 50 140 86 Q128 70 100 68 Q72 70 60 86Z" fill="${hc}"/>`
-    ][a.hair];
-    const beanie = a.acc===1 ? `<path d="M54 84 Q54 34 100 30 Q146 34 146 84 Z" fill="${oc}"/><rect x="50" y="76" width="100" height="14" rx="7" fill="${oc}" stroke="#111" stroke-width="2"/>` : "";
-    const glasses = a.acc===2 ? `<circle cx="84" cy="100" r="13" fill="none" stroke="#111" stroke-width="3"/><circle cx="116" cy="100" r="13" fill="none" stroke="#111" stroke-width="3"/><path d="M97 100 L103 100" stroke="#111" stroke-width="3"/>` : "";
-    return `<svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg">
-      ${hairBack}
-      ${body}
-      <rect x="90" y="132" width="20" height="30" fill="${sk}"/>
-      <ellipse cx="58" cy="106" rx="8" ry="11" fill="${sk}"/><ellipse cx="142" cy="106" rx="8" ry="11" fill="${sk}"/>
-      <ellipse cx="100" cy="104" rx="42" ry="47" fill="${sk}"/>
-      ${hairFront}
-      ${beanie}
-      <path d="M72 84 Q82 77 92 83 M108 83 Q118 77 128 84" fill="none" stroke="${hc}" stroke-width="4" stroke-linecap="round"/>
-      <ellipse cx="84" cy="101" rx="8" ry="7" fill="#fff"/><ellipse cx="116" cy="101" rx="8" ry="7" fill="#fff"/>
-      <circle cx="85" cy="102" r="4.2" fill="#111"/><circle cx="117" cy="102" r="4.2" fill="#111"/>
-      <circle cx="86.6" cy="100.4" r="1.4" fill="#fff"/><circle cx="118.6" cy="100.4" r="1.4" fill="#fff"/>
-      ${glasses}
-      <path d="M100 106 Q96 118 102 120" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="3" stroke-linecap="round"/>
-      <circle cx="72" cy="120" r="6" fill="#FF6B8A" opacity=".25"/><circle cx="128" cy="120" r="6" fill="#FF6B8A" opacity=".25"/>
-      <path d="M87 130 Q100 141 113 130 Q100 134 87 130Z" fill="#8B2E3C" stroke="#5a1d28" stroke-width="2" stroke-linejoin="round"/>
-    </svg>`;
-  }
-  function renderBuilder(){
-    const groups = [
-      ["Skin", "sw", "skin", AV.skin],
-      ["Hair style", "chip", "hair", AV.hair],
-      ["Hair colour", "sw", "hairColor", AV.hairColor],
-      ["Outfit", "chip", "outfit", AV.outfit],
-      ["Outfit colour", "sw", "outfitColor", AV.outfitColor],
-      ["Accessory", "chip", "acc", AV.acc]
-    ];
-    const box = $("builder"); box.innerHTML = "";
-    groups.forEach(([label, kind, key, opts])=>{
-      const wrap = document.createElement("div");
-      const lb = document.createElement("span"); lb.className = "bl"; lb.textContent = label; wrap.appendChild(lb);
-      const row = document.createElement("div"); row.className = kind==="sw" ? "swatches" : "chips";
-      opts.forEach((v,i)=>{
-        const b = document.createElement("button"); b.type = "button";
-        if(kind==="sw") b.style.background = v; else b.textContent = v;
-        if(AVT[key]===i) b.classList.add("on");
-        b.onclick = ()=>{ AVT[key]=i; saveAvatar(); renderProfile(); };
-        row.appendChild(b);
-      });
-      wrap.appendChild(row); box.appendChild(wrap);
-    });
-  }
-  function renderProfile(){
-    $("pAvatar").innerHTML = avatarSVG(AVT);
-    $("pName").textContent = (S.user && S.user.displayName) || "Your name";
-    $("pEmail").textContent = (S.user && S.user.email) || "";
-    Promise.all([all("memories"), all("stories")]).then(([m,s])=>{
-      $("pMem").textContent = m.filter(x=>x.uid===(S.uid||"guest")).length;
-      $("pSto").textContent = s.filter(x=>x.uid===(S.uid||"guest")).length;
-    }).catch(()=>{});
-    renderBuilder();
-  }
-
-  /* ---------- sign-in gate: sign in, then agree to the rules, then the app ---------- */
-  const RULES_V = "v1";
-  function agreedKey(uid){ return "snaplight.agreed." + RULES_V + "." + uid; }
-  function hasAgreed(uid){ try{ return localStorage.getItem(agreedKey(uid))==="1"; }catch(e){ return false; } }
-  function gate(u){
-    if(!u){ S.uid=null; show("auth"); return; }
-    S.uid=u.uid; S.user=u;
-    if(hasAgreed(u.uid)){ enterApp(u.uid); }
-    else { $("agree").checked=false; $("agreeGo").disabled=true; show("rules"); }
-  }
-  $("agree").onchange=()=>{ $("agreeGo").disabled = !$("agree").checked; };
-  $("agreeGo").onclick=()=>{ try{ localStorage.setItem(agreedKey(S.uid),"1"); }catch(e){} enterApp(S.uid); };
-  $("rulesOut").onclick=signOutNow;
-  $("resetApp").onclick=async()=>{
-    if(!confirm("Reset Snaplight on this device? This deletes your saved photos and stories here, and you will need to agree to the rules again.")) return;
-    try{
-      const db=await openDB();
-      await new Promise(res=>{ const tx=db.transaction(["stories","memories"],"readwrite"); tx.objectStore("stories").clear(); tx.objectStore("memories").clear(); tx.oncomplete=res; tx.onerror=res; });
-    }catch(e){}
-    try{ Object.keys(localStorage).filter(k=>k.indexOf("snaplight.")===0).forEach(k=>localStorage.removeItem(k)); }catch(e){}
-    toast("Reset done"); signOutNow();
-  };
-
-  /* ---------- start ---------- */
-  setTimeout(()=>{ const i=document.getElementById("intro"); if(i) i.remove(); }, 1400);
-  (async()=>{
-    const auth = await loadAuth();
-    if(!auth){
-      show("auth");
-      $("authGo").disabled=true;
-      $("authMsg").textContent = "Sign-in is not set up yet (" + (window.__authErr || "unknown") + "). The app can't open until it is fixed.";
-      return;
-    }
-    S.fa.onAuthStateChanged(auth, gate);
-  })();
+<script defer src="i18n.js"></script>
+<script defer src="i18n-extra.js"></script>
+<script defer src="app.js"></script>
+<script defer src="early.js"></script>
+<script defer src="daily.js"></script>
+<script defer src="content.js"></script>
+<script defer src="onboarding.js"></script>
+<script defer src="recite.js"></script>
+<script defer src="ui.js"></script>
+<script defer src="install.js"></script>
+<script defer src="content.js"></script>
+<script defer src="library.js"></script>
+<script defer src="update.js"></script>
+<script defer src="prayer.js"></script>
+<script type="module" src="sync.js"></script>
+<script type="module" src="sheikh.js"></script>
+<script>
+if("serviceWorker" in navigator && location.protocol==="https:"){
+  window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+}
 </script>
+<footer class="app-foot" style="text-align:center;padding:18px 16px 110px;font-size:12px;color:var(--muted)">&copy; 2026 Tilawa. All rights reserved. &middot; <a href="privacy.html" style="color:var(--accent)">Privacy Policy</a></footer>
 </body>
 </html>
