@@ -84,6 +84,11 @@
   .nav button[disabled]{opacity:.4}
   .toast{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 92px);transform:translateX(-50%);background:rgba(0,0,0,.8);padding:10px 16px;border-radius:999px;font-size:13px;opacity:0;transition:opacity .2s;z-index:30;pointer-events:none;white-space:nowrap}
   .toast.on{opacity:1}
+  .rule{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;line-height:1.6;font-size:14px;color:#D9DEE8}
+  .rule b{color:var(--gold)}
+  .agree{display:flex;gap:10px;align-items:flex-start;margin:18px 0;color:var(--muted);font-size:14px;line-height:1.5}
+  .agree input{margin-top:3px;width:18px;height:18px;accent-color:#C9A24A}
+  .sub{color:var(--muted);margin:0 0 16px}
   /* Intro */
   #intro{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,#14110A,#050A12 70%);animation:introOut .35s ease .75s forwards}
   #intro b{font:800 96px Georgia,serif;background:linear-gradient(180deg,#F3DA96,#C9A24A 60%,#8C6A2A);-webkit-background-clip:text;background-clip:text;color:transparent;transform:scale(.7);opacity:0;animation:pop .45s cubic-bezier(.2,.7,.2,1) forwards;position:relative;overflow:hidden}
@@ -107,7 +112,22 @@
     <input class="field" id="pass" type="password" placeholder="Password (6+ characters)" autocomplete="current-password">
     <div class="msg" id="authMsg"></div>
     <button class="btn" id="authGo">Log in</button>
-    <button class="link" id="guest">Continue without an account</button>
+  </section>
+
+  <!-- Rules and agreement (required before using the app) -->
+  <section id="rules" class="screen">
+    <div class="page" style="padding-bottom:40px">
+      <h1 class="gold">Before you start</h1>
+      <p class="sub">Please read and agree to these rules.</p>
+      <div class="rule"><b>Be respectful.</b> Don't post photos or text that bully, threaten, or harass anyone.</div>
+      <div class="rule"><b>Only share what you own or have permission to share.</b> Don't post other people's private photos.</div>
+      <div class="rule"><b>No nudity, violence, or hate.</b> Keep everything suitable for all ages.</div>
+      <div class="rule"><b>Stories disappear after 24 hours.</b> Photos you save stay on this device until you delete them.</div>
+      <div class="rule"><b>Your privacy.</b> We keep your name and email so you can sign in. Your photos stay on your device, and you can delete them any time from Memories. We don't sell your data.</div>
+      <label class="agree"><input type="checkbox" id="agree"> <span>I have read the rules and privacy policy, and I agree to them.</span></label>
+      <button class="btn" id="agreeGo" disabled>Agree and continue</button>
+      <button class="link" id="rulesOut">Sign out</button>
+    </div>
   </section>
 
   <!-- Camera -->
@@ -142,7 +162,7 @@
   <!-- Memories -->
   <section id="memories" class="screen">
     <div class="page">
-      <div class="head"><h1 class="gold" style="margin:6px 0 16px">Memories</h1><button class="link" id="signOut" style="margin:0;font-size:13px">Sign out</button></div>
+      <div class="head"><h1 class="gold" style="margin:6px 0 16px">Memories</h1><div style="display:flex;gap:14px"><button class="link" id="resetApp" style="margin:0;font-size:13px">Reset</button><button class="link" id="signOut" style="margin:0;font-size:13px">Sign out</button></div></div>
       <div class="grid" id="memGrid"></div>
       <div class="empty" id="memEmpty" hidden>No saved photos yet.<br>Take a photo and tap Save.</div>
     </div>
@@ -390,7 +410,7 @@
 
   /* ---------- navigation ---------- */
   function show(name){
-    ["auth","camera","review","memories","stories","viewer"].forEach(n=>$(n).classList.toggle("on", n===name));
+    ["auth","rules","camera","review","memories","stories","viewer"].forEach(n=>$(n).classList.toggle("on", n===name));
     $("nav").hidden = name==="auth" || name==="review" || name==="viewer";
     $("navCam").classList.toggle("on", name==="camera");
     $("navMem").classList.toggle("on", name==="memories");
@@ -410,22 +430,41 @@
   $("tabUp").onclick=()=>setAuthMode("up");
   $("authGo").onclick=submitAuth;
   $("pass").addEventListener("keydown",e=>{ if(e.key==="Enter") submitAuth(); });
-  $("guest").onclick=()=>enterApp("guest");
+
+  /* ---------- sign-in gate: sign in, then agree to the rules, then the app ---------- */
+  const RULES_V = "v1";
+  function agreedKey(uid){ return "snaplight.agreed." + RULES_V + "." + uid; }
+  function hasAgreed(uid){ try{ return localStorage.getItem(agreedKey(uid))==="1"; }catch(e){ return false; } }
+  function gate(u){
+    if(!u){ S.uid=null; show("auth"); return; }
+    S.uid=u.uid;
+    if(hasAgreed(u.uid)){ enterApp(u.uid); }
+    else { $("agree").checked=false; $("agreeGo").disabled=true; show("rules"); }
+  }
+  $("agree").onchange=()=>{ $("agreeGo").disabled = !$("agree").checked; };
+  $("agreeGo").onclick=()=>{ try{ localStorage.setItem(agreedKey(S.uid),"1"); }catch(e){} enterApp(S.uid); };
+  $("rulesOut").onclick=signOutNow;
+  $("resetApp").onclick=async()=>{
+    if(!confirm("Reset Snaplight on this device? This deletes your saved photos and stories here, and you will need to agree to the rules again.")) return;
+    try{
+      const db=await openDB();
+      await new Promise(res=>{ const tx=db.transaction(["stories","memories"],"readwrite"); tx.objectStore("stories").clear(); tx.objectStore("memories").clear(); tx.oncomplete=res; tx.onerror=res; });
+    }catch(e){}
+    try{ Object.keys(localStorage).filter(k=>k.indexOf("snaplight.")===0).forEach(k=>localStorage.removeItem(k)); }catch(e){}
+    toast("Reset done"); signOutNow();
+  };
 
   /* ---------- start ---------- */
   setTimeout(()=>{ const i=document.getElementById("intro"); if(i) i.remove(); }, 1400);
   (async()=>{
     const auth = await loadAuth();
-    if(auth){
-      S.fa.onAuthStateChanged(auth, u=>{
-        if(u){ enterApp(u.uid); }
-        else if(S.uid && S.uid!=="guest"){ S.uid=null; show("auth"); }
-        else if(!S.uid){ show("auth"); }
-      });
-    } else {
+    if(!auth){
       show("auth");
-      $("authMsg").textContent = "Accounts are not set up yet. You can continue without an account.";
+      $("authGo").disabled=true;
+      $("authMsg").textContent = "Sign-in is not set up yet, so the app can't open. Please try again later.";
+      return;
     }
+    S.fa.onAuthStateChanged(auth, gate);
   })();
 </script>
 </body>
