@@ -1,125 +1,279 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Tilawa — Quran Reader &amp; Reciters</title>
 <meta name="theme-color" content="#050A12">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Marcellus&family=Figtree:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="extras.css">
-<link rel="stylesheet" href="theme.css">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Tilawa">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Tilawa</title>
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<style>
+  :root{color-scheme:dark;--bg:#050A12;--ink:#F4F1EA;--muted:#9AA3B2;--gold:#E9C77A;--gold2:#B8893A;--card:#0E1626;--line:rgba(233,199,122,.22)}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden;user-select:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  #app{position:fixed;inset:0;display:flex;flex-direction:column}
+  .screen{position:absolute;inset:0;display:none}
+  .screen.on{display:block}
+  /* Camera */
+  #camera{background:#000}
+  #preview{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  #overlayText{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font:800 34px/1.15 Georgia,serif;color:#fff;text-align:center;text-shadow:0 2px 14px rgba(0,0,0,.6);max-width:86%;white-space:pre-wrap;pointer-events:none}
+  #textInput{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:86%;background:transparent;border:0;outline:0;font:800 34px/1.15 Georgia,serif;color:#fff;text-align:center;text-shadow:0 2px 14px rgba(0,0,0,.6);display:none}
+  .top{position:absolute;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 10px;display:flex;justify-content:space-between;align-items:center;z-index:5}
+  .chip{width:42px;height:42px;border-radius:50%;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .brand{font:700 20px Georgia,serif;letter-spacing:.02em;background:linear-gradient(180deg,#F3DA96,#C9A24A);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .colors{position:absolute;right:12px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:5}
+  .swatch{width:26px;height:26px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.4)}
+  .filters{position:absolute;left:0;right:0;bottom:150px;display:flex;justify-content:center;gap:10px;z-index:5}
+  .pill{padding:7px 14px;border-radius:999px;background:rgba(0,0,0,.4);font-size:13px;font-weight:600;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .pill.on{background:linear-gradient(180deg,#F3DA96,#C9A24A);color:#1A1206}
+  .shutter{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);transform:translateX(-50%);width:82px;height:82px;border-radius:50%;border:5px solid #fff;background:rgba(255,255,255,.08);z-index:5}
+  .shutter::after{content:"";position:absolute;inset:8px;border-radius:50%;background:#fff;transition:transform .12s}
+  .shutter:active::after{transform:scale(.88)}
+  #camMsg{position:absolute;left:0;right:0;top:45%;text-align:center;color:var(--muted);padding:0 30px;font-size:14px;z-index:4}
+  .side{position:absolute;left:18px;bottom:calc(env(safe-area-inset-bottom,0px) + 104px);z-index:5;width:54px;height:54px;border-radius:50%;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center}
+  /* Stories list */
+  #stories{background:linear-gradient(180deg,#0B1322,var(--bg));padding:calc(env(safe-area-inset-top,0px) + 18px) 18px 110px;overflow-y:auto}
+  #stories h1{font:700 30px Georgia,serif;margin:6px 0 16px;background:linear-gradient(180deg,#F3DA96,#C9A24A);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .bubble{display:flex;align-items:center;gap:14px;padding:12px;border-radius:18px;background:var(--card);border:1px solid var(--line);margin-bottom:12px;width:100%;text-align:left}
+  .bubble img{width:62px;height:62px;border-radius:14px;object-fit:cover;border:2px solid var(--gold)}
+  .bubble .t{font-weight:700}
+  .bubble .s{color:var(--muted);font-size:13px;margin-top:3px}
+  .empty{color:var(--muted);text-align:center;margin-top:80px;line-height:1.7}
+  /* Viewer */
+  #viewer{background:#000}
+  #viewer img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+  .bars{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);left:10px;right:10px;display:flex;gap:4px;z-index:6}
+  .bars div{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden}
+  .bars div i{display:block;height:100%;width:0;background:#fff}
+  .viewhead{position:absolute;top:calc(env(safe-area-inset-top,0px) + 22px);left:14px;right:14px;display:flex;justify-content:space-between;align-items:center;z-index:6}
+  .tap{position:absolute;top:0;bottom:0;width:50%;z-index:5}
+  /* Bottom bar */
+  .nav{position:absolute;left:0;right:0;bottom:0;height:calc(env(safe-area-inset-bottom,0px) + 70px);padding-bottom:env(safe-area-inset-bottom,0px);display:flex;justify-content:space-around;align-items:center;background:rgba(5,10,18,.85);border-top:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);z-index:10}
+  .nav button{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--muted);min-width:72px}
+  .nav button.on{color:var(--gold)}
+  .nav button[disabled]{opacity:.45}
+  .toast{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 90px);transform:translateX(-50%);background:rgba(0,0,0,.75);padding:9px 16px;border-radius:999px;font-size:13px;opacity:0;transition:opacity .2s;z-index:20;pointer-events:none;white-space:nowrap}
+  .toast.on{opacity:1}
+  /* Intro */
+  #intro{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,#14110A,#050A12 70%);animation:introOut .35s ease .75s forwards}
+  #intro b{font:800 96px Georgia,serif;background:linear-gradient(180deg,#F3DA96,#C9A24A 60%,#8C6A2A);-webkit-background-clip:text;background-clip:text;color:transparent;transform:scale(.7);opacity:0;animation:pop .45s cubic-bezier(.2,.7,.2,1) forwards;position:relative}
+  #intro b::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,240,200,.5),transparent);transform:skewX(-18deg);animation:sweep .4s ease-in-out .3s forwards}
+  @keyframes pop{to{transform:scale(1);opacity:1}}
+  @keyframes sweep{to{left:120%}}
+  @keyframes introOut{to{opacity:0;visibility:hidden}}
+</style>
 </head>
 <body>
+<div id="intro"><b>S</b></div>
+<div id="app">
 
-<div id="splash" class="splash" aria-hidden="true"><div class="sp-in"><svg class="sp-star" viewBox="0 0 200 240"><g fill="none" stroke="currentColor" stroke-linecap="round"><path stroke-width="1.6" d="M40 236V104c0-42 30-70 60-90c30 20 60 48 60 90v132"/><path stroke-width=".9" d="M54 236V108c0-33 22-56 46-72c24 16 46 39 46 72v128"/></g></svg><div class="sp-word">تلاوة</div><div class="sp-line"></div><div class="sp-by">by Sakinah Daily<span>يعقوب</span></div></div></div>
-<div class="app">
-  <header>
-    <button class="iconbtn mobile-only" id="openLeft" aria-label="Surahs"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
-    <div class="brand">
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><path stroke-width="1.7" d="M5 22.5V11.2c0-3.7 3.1-6.5 7-8.8 3.9 2.3 7 5.1 7 8.8v11.3"/><path stroke-width="1.1" d="M8.6 22.5V11.8c0-2.2 1.5-3.9 3.4-5.2 1.9 1.3 3.4 3 3.4 5.2v10.7"/></svg>
-      <span>Tilawa</span><span class="sub">تلاوة</span>
+  <!-- Camera -->
+  <section id="camera" class="screen on">
+    <video id="preview" playsinline muted autoplay></video>
+    <div class="top">
+      <button class="chip" id="flipBtn" aria-label="Flip camera"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 7h11l-3-3M20 17H9l3 3"/></svg></button>
+      <div class="brand">Tilawa</div>
+      <button class="chip" id="uploadBtn" aria-label="Upload a photo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg></button>
     </div>
-    <button class="pill" id="langBtn" aria-label="Language">EN</button>
-    <button class="iconbtn" id="themeBtn" aria-label="Theme"></button>
-    <button class="pill acct" id="acctBtn" hidden></button>
-    <button class="iconbtn" id="settingsBtn" aria-label="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></button>
-    <button class="iconbtn mobile-only" id="openRight" aria-label="Reciters"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0014 0M12 17v5"/></svg></button>
-  </header>
+    <div id="camMsg" hidden></div>
+    <div id="overlayText"></div>
+    <input id="textInput" maxlength="80" placeholder="Type something" aria-label="Text on photo">
+    <div class="colors" id="colors"></div>
+    <div class="filters" id="filters"></div>
+    <button class="shutter" id="shutter" aria-label="Take photo"></button>
+    <button class="side" id="textBtn" aria-label="Add text"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M5 6h14M12 6v14"/></svg></button>
+    <input type="file" id="fileIn" accept="image/*" hidden>
+  </section>
 
-  <aside id="left">
-    <div class="panel-head">
-      <div class="tabs"><button id="tabSurahs" class="on" data-i18n="surahs"></button><button id="tabBm"><span data-i18n="bookmarks"></span> <span id="bmCount"></span></button></div>
-      <div class="search" id="surahSearchWrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="surahSearch" type="search" autocomplete="off"></div>
-    </div>
-    <div class="list" id="surahList"></div>
-    <div class="list" id="bmList" hidden></div>
-  </aside>
+  <!-- Stories -->
+  <section id="stories" class="screen">
+    <h1>Stories</h1>
+    <div id="myStories"></div>
+    <div id="storyList"></div>
+  </section>
 
-  <main id="main"><div id="dailyVerse" class="dv" aria-live="polite"></div><div id="libraryToday"></div><div class="reader" id="reader"></div></main>
+  <!-- Viewer -->
+  <section id="viewer" class="screen">
+    <div class="bars" id="bars"></div>
+    <div class="viewhead"><span id="vwho" class="brand" style="font-size:16px">Tilawa</span><button class="chip" id="closeView" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <img id="vimg" alt="">
+    <div class="tap" style="left:0" id="tapPrev"></div>
+    <div class="tap" style="right:0" id="tapNext"></div>
+  </section>
 
-  <aside id="right">
-    <div class="panel-head">
-      <div class="panel-title"><span data-i18n="reciters"></span><span class="count" id="recCount"></span></div>
-      <div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="recSearch" type="search" autocomplete="off"></div>
-      <div class="tabs"><button id="tabAll" class="on" data-i18n="all"></button><button id="tabFav" data-i18n="favorites"></button></div>
-    </div>
-    <div class="list" id="recList"></div>
-  </aside>
-</div>
-<div class="scrim" id="scrim"></div>
-
-<div class="pop" id="acctPop">
-  <div class="acct-head"><img id="acctImg" alt="" referrerpolicy="no-referrer"><div><b id="acctName"></b><div class="muted" id="acctEmail"></div></div></div>
-  <div class="sync-note"><span class="dot" id="syncDot"></span><span id="syncText"></span></div>
-  <button class="btn ghost wide" id="signOutBtn" data-i18n="signOut"></button>
-</div>
-
-<div class="pop" id="settings">
-  <label data-i18n="translation"></label>
-  <select id="trSel"></select>
-  <label data-i18n="layout"></label>
-  <div class="row"><button id="layCards" data-i18n="withTr"></button><button id="layFlow" data-i18n="mushaf"></button></div>
-  <label data-i18n="fontSize"></label>
-  <div class="row"><button id="fsDown">A−</button><button id="fsReset">A</button><button id="fsUp">A+</button></div>
-  <label data-i18n="verseReciter"></label>
-  <select id="verseSel"></select>
-  <label data-i18n="follow"></label>
-  <div class="row"><button id="followOn" data-i18n="on"></button><button id="followOff" data-i18n="off"></button></div>
+  <nav class="nav" id="nav">
+    <button id="navChat" disabled><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1.1-4.6A8 8 0 1121 12z"/></svg>Chat</button>
+    <button id="navCam" class="on"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="3"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l1.5-2.5h5L16 7"/></svg>Camera</button>
+    <button id="navStories"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M7.5 12h9"/></svg>Stories</button>
+  </nav>
+  <div class="toast" id="toast"></div>
 </div>
 
-<div class="player" id="player">
-  <div class="np">
-    <div class="disc" id="npDisc">۱</div>
-    <div class="t"><b id="npTitle"></b><span class="muted" id="npSub"></span></div>
-  </div>
-  <div class="ctrl">
-    <div class="btns">
-      <button class="iconbtn" id="prevBtn" aria-label="Previous"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
-      <button class="play" id="playBtn" aria-label="Play"></button>
-      <button class="iconbtn" id="nextBtn" aria-label="Next"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
-    </div>
-    <div class="seek"><span id="tCur">0:00</span><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Seek"><span id="tDur">0:00</span></div>
-  </div>
-  <div class="extra">
-    <button class="tog" id="speedBtn" title="Speed">1×</button>
-    <button class="tog" id="repeatBtn" title="Repeat"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 013-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 01-3 3H3"/></svg></button>
-    <button class="tog" id="autoBtn" title="Autoplay next"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 4l10 8-10 8zM19 5v14"/></svg></button>
-  </div>
-</div>
-<div class="toast" id="toast"></div>
-
-<script defer src="i18n.js"></script>
-<script defer src="i18n-extra.js"></script>
-<script defer src="app.js"></script>
-<script defer src="early.js"></script>
-<script defer src="daily.js"></script>
-<script defer src="content.js"></script>
-<script defer src="onboarding.js"></script>
-<script defer src="recite.js"></script>
-<script defer src="ui.js"></script>
-<script defer src="install.js"></script>
-<script defer src="content.js"></script>
-<script defer src="library.js"></script>
-<script defer src="update.js"></script>
-<script defer src="prayer.js"></script>
-<script type="module" src="sync.js"></script>
-<script type="module" src="sheikh.js"></script>
 <script>
-if("serviceWorker" in navigator && location.protocol==="https:"){
-  window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
-}
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var DB = "tilawa-snap", STORE = "stories", DAY = 24*3600e3;
+  var COLORS = ["#FFFFFF","#E9C77A","#FF5C7A","#5CE1E6","#7CFF8B","#111111"];
+  var FILTERS = [["Original",""],["Warm","sepia(.25) saturate(1.2)"],["Mono","grayscale(1) contrast(1.1)"],["Dusk","contrast(1.1) brightness(.92) saturate(.85)"]];
+  var state = { facing: "environment", stream: null, color: "#FFFFFF", filter: "", text: "", viewing: [], vi: 0, timer: null };
+
+  function toast(msg){ var t=$("toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove("on");},1600); }
+
+  /* ---- storage (IndexedDB, photos last 24 hours) ---- */
+  function openDB(){ return new Promise(function(res,rej){ var r=indexedDB.open(DB,1); r.onupgradeneeded=function(){ r.result.createObjectStore(STORE,{keyPath:"id"}); }; r.onsuccess=function(){res(r.result);}; r.onerror=function(){rej(r.error);}; }); }
+  function putStory(s){ return openDB().then(function(db){ return new Promise(function(res,rej){ var tx=db.transaction(STORE,"readwrite"); tx.objectStore(STORE).put(s); tx.oncomplete=res; tx.onerror=function(){rej(tx.error);}; }); }); }
+  function allStories(){ return openDB().then(function(db){ return new Promise(function(res,rej){ var q=db.transaction(STORE,"readonly").objectStore(STORE).getAll(); q.onsuccess=function(){res(q.result||[]);}; q.onerror=function(){rej(q.error);}; }); }); }
+  function purgeOld(){ return allStories().then(function(all){ var now=Date.now(); var old=all.filter(function(s){return now-s.t>DAY;}); if(!old.length) return; return openDB().then(function(db){ var st=db.transaction(STORE,"readwrite").objectStore(STORE); old.forEach(function(s){st.delete(s.id);}); }); }).catch(function(){}); }
+
+  /* ---- camera ---- */
+  function startCam(){
+    if(state.stream){ state.stream.getTracks().forEach(function(t){t.stop();}); state.stream=null; }
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ camFail(); return; }
+    navigator.mediaDevices.getUserMedia({video:{facingMode:state.facing},audio:false}).then(function(s){
+      state.stream=s; $("preview").srcObject=s; $("camMsg").hidden=true; $("preview").style.display="block";
+    }).catch(camFail);
+  }
+  function camFail(){ $("camMsg").hidden=false; $("camMsg").textContent="Camera is not available. Tap the upload button to pick a photo."; $("preview").style.display="none"; }
+
+  function drawToCanvas(source, w, h){
+    var c=document.createElement("canvas"); c.width=w; c.height=h;
+    var ctx=c.getContext("2d");
+    ctx.filter=state.filter||"none";
+    // cover-fit the source into the canvas
+    var sw=source.videoWidth||source.naturalWidth, sh=source.videoHeight||source.naturalHeight;
+    var s=Math.max(w/sw,h/sh), dw=sw*s, dh=sh*s;
+    ctx.drawImage(source,(w-dw)/2,(h-dh)/2,dw,dh);
+    ctx.filter="none";
+    var txt=state.text.trim();
+    if(txt){
+      var size=Math.round(w*0.085); ctx.font="800 "+size+"px Georgia, serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
+      ctx.shadowColor="rgba(0,0,0,.6)"; ctx.shadowBlur=size*0.35; ctx.shadowOffsetY=size*0.05;
+      ctx.fillStyle=state.color;
+      var lines=wrap(ctx,txt,w*0.86);
+      var lh=size*1.15, y=h/2-(lines.length-1)*lh/2;
+      lines.forEach(function(l,i){ ctx.fillText(l,w/2,y+i*lh); });
+    }
+    return c.toDataURL("image/jpeg",0.9);
+  }
+  function wrap(ctx,text,max){
+    var words=text.split(/\s+/), lines=[], cur="";
+    words.forEach(function(w){ var t=cur?cur+" "+w:w; if(ctx.measureText(t).width>max && cur){ lines.push(cur); cur=w; } else cur=t; });
+    if(cur) lines.push(cur); return lines;
+  }
+  function postImage(url){
+    var s={ id: String(Date.now())+Math.random().toString(36).slice(2,7), t: Date.now(), img: url };
+    return putStory(s).then(function(){ toast("Added to your story"); renderStories(); }).catch(function(){ toast("Could not save. Storage may be full."); });
+  }
+  function takePhoto(){
+    var v=$("preview");
+    if(!state.stream || !v.videoWidth){ toast("Pick a photo instead"); $("fileIn").click(); return; }
+    var w=Math.min(1080, v.videoWidth), h=Math.round(w*v.videoHeight/v.videoWidth);
+    postImage(drawToCanvas(v,w,h));
+  }
+  function refreshOverlay(){
+    var o=$("overlayText"); o.textContent=state.text; o.style.color=state.color; o.style.filter="";
+    o.style.display=state.text?"block":"none";
+  }
+
+  /* ---- camera controls ---- */
+  COLORS.forEach(function(c){
+    var b=document.createElement("button"); b.className="swatch"; b.style.background=c; b.setAttribute("aria-label","Text colour");
+    b.onclick=function(){ state.color=c; refreshOverlay(); };
+    $("colors").appendChild(b);
+  });
+  FILTERS.forEach(function(f,i){
+    var b=document.createElement("button"); b.className="pill"+(i===0?" on":""); b.textContent=f[0];
+    b.onclick=function(){ state.filter=f[1]; [].forEach.call($("filters").children,function(x){x.classList.remove("on");}); b.classList.add("on"); toast(f[0]+" filter"); };
+    $("filters").appendChild(b);
+  });
+  $("textBtn").onclick=function(){
+    var i=$("textInput"); var on=i.style.display!=="block";
+    if(on){ i.style.display="block"; i.value=state.text; i.focus(); }
+    else { state.text=i.value; i.style.display="none"; refreshOverlay(); }
+  };
+  $("textInput").addEventListener("input",function(){ state.text=this.value; refreshOverlay(); });
+  $("textInput").addEventListener("keydown",function(e){ if(e.key==="Enter"){ this.style.display="none"; refreshOverlay(); } });
+  $("shutter").onclick=takePhoto;
+  $("flipBtn").onclick=function(){ state.facing = state.facing==="environment" ? "user" : "environment"; startCam(); };
+  $("uploadBtn").onclick=function(){ $("fileIn").click(); };
+  $("fileIn").onchange=function(){
+    var f=this.files && this.files[0]; if(!f) return;
+    var r=new FileReader();
+    r.onload=function(){
+      var img=new Image();
+      img.onload=function(){
+        var w=Math.min(1080,img.naturalWidth), h=Math.round(w*img.naturalHeight/img.naturalWidth);
+        postImage(drawToCanvas(img,w,h));
+      };
+      img.src=r.result;
+    };
+    r.readAsDataURL(f); this.value="";
+  };
+
+  /* ---- stories list & viewer ---- */
+  function renderStories(){
+    allStories().then(function(all){
+      var now=Date.now();
+      var live=all.filter(function(s){return now-s.t<DAY;}).sort(function(a,b){return b.t-a.t;});
+      var mine=$("myStories"), list=$("storyList");
+      mine.innerHTML=""; list.innerHTML="";
+      if(!live.length){ list.innerHTML='<div class="empty">No stories yet.<br>Take a photo and it will show here for 24 hours.</div>'; return; }
+      var add=document.createElement("button"); add.className="bubble"; add.innerHTML='<img src="'+live[0].img+'" alt=""><div><div class="t">My story</div><div class="s">'+live.length+' photo'+(live.length>1?"s":"")+' · tap to watch</div></div>';
+      add.onclick=function(){ openViewer(live); };
+      mine.appendChild(add);
+      live.forEach(function(s,i){
+        var b=document.createElement("button"); b.className="bubble";
+        var mins=Math.max(1,Math.round((now-s.t)/60000));
+        var when= mins<60 ? mins+"m ago" : Math.round(mins/60)+"h ago";
+        b.innerHTML='<img src="'+s.img+'" alt=""><div><div class="t">Story '+(i+1)+'</div><div class="s">'+when+'</div></div>';
+        b.onclick=function(){ openViewer(live.slice(i)); };
+        list.appendChild(b);
+      });
+    });
+  }
+  function openViewer(items){
+    state.viewing=items; state.vi=0; buildBars(); show("viewer"); playCurrent();
+  }
+  function buildBars(){
+    var bars=$("bars"); bars.innerHTML="";
+    state.viewing.forEach(function(){ var d=document.createElement("div"); d.appendChild(document.createElement("i")); bars.appendChild(d); });
+  }
+  function playCurrent(){
+    clearTimeout(state.timer);
+    var items=state.viewing; if(!items.length){ show("stories"); return; }
+    if(state.vi>=items.length){ show("stories"); return; }
+    if(state.vi<0) state.vi=0;
+    $("vimg").src=items[state.vi].img;
+    var bars=$("bars").children;
+    for(var i=0;i<bars.length;i++){ var fill=bars[i].firstChild; fill.style.transition="none"; fill.style.width = i<state.vi?"100%":"0"; }
+    var cur=bars[state.vi].firstChild;
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ cur.style.transition="width 5s linear"; cur.style.width="100%"; }); });
+    state.timer=setTimeout(function(){ state.vi++; playCurrent(); },5000);
+    $("vwho").textContent="Tilawa";
+  }
+  $("tapNext").onclick=function(){ state.vi++; playCurrent(); };
+  $("tapPrev").onclick=function(){ state.vi=Math.max(0,state.vi-1); playCurrent(); };
+  $("closeView").onclick=function(){ clearTimeout(state.timer); show("stories"); };
+
+  /* ---- navigation ---- */
+  function show(name){
+    ["camera","stories","viewer"].forEach(function(n){ $(n).classList.toggle("on", n===name); });
+    $("navCam").classList.toggle("on", name==="camera");
+    $("navStories").classList.toggle("on", name==="stories");
+    if(name==="camera") startCam();
+    if(name==="stories") renderStories();
+    if(name!=="camera" && state.stream){ state.stream.getTracks().forEach(function(t){t.stop();}); state.stream=null; }
+  }
+  $("navCam").onclick=function(){ show("camera"); };
+  $("navStories").onclick=function(){ show("stories"); };
+
+  /* ---- start ---- */
+  purgeOld();
+  setTimeout(function(){ var i=$("intro"); if(i) i.remove(); }, 1400);
+  show("camera");
+})();
 </script>
-<footer class="app-foot" style="text-align:center;padding:18px 16px 110px;font-size:12px;color:var(--muted)">&copy; 2026 Tilawa. All rights reserved. &middot; <a href="privacy.html" style="color:var(--accent)">Privacy Policy</a></footer>
 </body>
 </html>
