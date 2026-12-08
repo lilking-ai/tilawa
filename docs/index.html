@@ -7,16 +7,16 @@
 <title>Snaplight</title>
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <style>
-  :root{color-scheme:dark;--bg:#050A12;--ink:#F4F1EA;--muted:#9AA3B2;--gold:#E9C77A;--gold2:#B8893A;--card:#0E1626;--line:rgba(233,199,122,.22)}
+  :root{color-scheme:dark;--bg:#050A12;--ink:#F4F1EA;--muted:#9AA3B2;--gold:#FFFC00;--gold2:#B3AC00;--card:#0E1626;--line:rgba(255,252,0,.22)}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden;user-select:none}
   button,input{font:inherit;color:inherit}
   button{background:none;border:0;cursor:pointer}
   .screen{position:absolute;inset:0;display:none;overflow-y:auto}
   .screen.on{display:block}
-  .gold{background:linear-gradient(180deg,#F3DA96,#C9A24A);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .gold{background:linear-gradient(180deg,#FFF45C,#E6DF00);-webkit-background-clip:text;background-clip:text;color:transparent}
   .brand{font:700 20px Georgia,serif}
-  .btn{padding:14px 18px;border-radius:14px;font-weight:700;width:100%;background:linear-gradient(180deg,#F3DA96,#C9A24A);color:#1A1206}
+  .btn{padding:14px 18px;border-radius:14px;font-weight:700;width:100%;background:linear-gradient(180deg,#FFF45C,#E6DF00);color:#1A1206}
   .btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
   .btn.danger{background:#2A1216;color:#FF8FA3;border:1px solid rgba(255,143,163,.3)}
   .field{width:100%;padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--ink);outline:0;margin-bottom:12px}
@@ -28,7 +28,7 @@
   #auth .sub{color:var(--muted);text-align:center;margin:0 0 26px}
   .tabs{display:flex;background:var(--card);border-radius:14px;padding:4px;margin-bottom:18px;border:1px solid var(--line)}
   .tabs button{flex:1;padding:10px;border-radius:11px;color:var(--muted);font-weight:600}
-  .tabs button.on{background:linear-gradient(180deg,#F3DA96,#C9A24A);color:#1A1206}
+  .tabs button.on{background:linear-gradient(180deg,#FFF45C,#E6DF00);color:#1A1206}
   .link{display:block;text-align:center;margin:16px auto 0;color:var(--muted);font-size:14px;text-decoration:underline}
   /* Camera */
   #camera{background:#000}
@@ -42,7 +42,7 @@
   .filters{position:absolute;left:0;right:0;bottom:158px;display:flex;gap:8px;overflow-x:auto;padding:0 14px;z-index:5;scrollbar-width:none}
   .filters::-webkit-scrollbar{display:none}
   .pill{flex:0 0 auto;padding:7px 14px;border-radius:999px;background:rgba(0,0,0,.45);font-size:13px;font-weight:600;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-  .pill.on{background:linear-gradient(180deg,#F3DA96,#C9A24A);color:#1A1206}
+  .pill.on{background:linear-gradient(180deg,#FFF45C,#E6DF00);color:#1A1206}
   .shutter{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);transform:translateX(-50%);width:82px;height:82px;border-radius:50%;border:5px solid #fff;background:rgba(255,255,255,.08);z-index:5}
   .shutter::after{content:"";position:absolute;inset:8px;border-radius:50%;background:#fff;transition:transform .12s}
   .shutter:active::after{transform:scale(.88)}
@@ -87,11 +87,27 @@
   .rule{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;line-height:1.6;font-size:14px;color:#D9DEE8}
   .rule b{color:var(--gold)}
   .agree{display:flex;gap:10px;align-items:flex-start;margin:18px 0;color:var(--muted);font-size:14px;line-height:1.5}
-  .agree input{margin-top:3px;width:18px;height:18px;accent-color:#C9A24A}
+  .agree input{margin-top:3px;width:18px;height:18px;accent-color:#E6DF00}
   .sub{color:var(--muted);margin:0 0 16px}
+  .pcard{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+  .pav{width:88px;height:98px;flex:0 0 auto}
+  .pav svg{width:100%;height:100%}
+  .pname{font-weight:700;font-size:18px;word-break:break-word}
+  .psub{color:var(--muted);font-size:13px;word-break:break-all}
+  .pstats{display:flex;gap:10px;margin-bottom:18px}
+  .pstats div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+  .pstats b{display:block;font-size:22px}
+  .pstats span{color:var(--muted);font-size:12px}
+  .bl{display:block;margin:14px 0 8px;color:var(--muted);font-size:13px;font-weight:600}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chips button{padding:8px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13px}
+  .chips button.on{border-color:#FFFC00;color:#FFFC00}
+  .swatches{display:flex;gap:10px;flex-wrap:wrap}
+  .swatches button{width:34px;height:34px;border-radius:50%;border:2px solid transparent;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+  .swatches button.on{border-color:#fff;box-shadow:0 0 0 3px rgba(255,252,0,.6)}
   /* Intro */
   #intro{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,#14110A,#050A12 70%);animation:introOut .35s ease .75s forwards}
-  #intro b{font:800 96px Georgia,serif;background:linear-gradient(180deg,#F3DA96,#C9A24A 60%,#8C6A2A);-webkit-background-clip:text;background-clip:text;color:transparent;transform:scale(.7);opacity:0;animation:pop .45s cubic-bezier(.2,.7,.2,1) forwards;position:relative;overflow:hidden}
+  #intro b{font:800 96px Georgia,serif;background:linear-gradient(180deg,#FFF45C,#E6DF00 60%,#7A7600);-webkit-background-clip:text;background-clip:text;color:transparent;transform:scale(.7);opacity:0;animation:pop .45s cubic-bezier(.2,.7,.2,1) forwards;position:relative;overflow:hidden}
   #intro b::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,240,200,.5),transparent);transform:skewX(-18deg);animation:sweep .4s ease-in-out .3s forwards}
   @keyframes pop{to{transform:scale(1);opacity:1}}
   @keyframes sweep{to{left:120%}}
@@ -168,6 +184,19 @@
     </div>
   </section>
 
+  <!-- Profile: avatar, outfits and stats -->
+  <section id="profile" class="screen">
+    <div class="page">
+      <h1 class="gold">Profile</h1>
+      <div class="pcard"><div id="pAvatar" class="pav"></div><div><div id="pName" class="pname"></div><div id="pEmail" class="psub"></div></div></div>
+      <div class="pstats"><div><b id="pMem">0</b><span>Memories</span></div><div><b id="pSto">0</b><span>Stories</span></div></div>
+      <h2 class="gold" style="font-size:20px;margin:6px 0 4px">Your avatar</h2>
+      <p class="sub">Pick your look and outfit. It saves as you tap.</p>
+      <div id="builder"></div>
+      <button class="link" id="pSignOut">Sign out</button>
+    </div>
+  </section>
+
   <!-- Stories -->
   <section id="stories" class="screen">
     <div class="page">
@@ -195,6 +224,7 @@
     <button id="navMem"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 15l5-4 4 3 3-2 6 5"/></svg>Memories</button>
     <button id="navCam" class="on"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="3"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l1.5-2.5h5L16 7"/></svg>Camera</button>
     <button id="navStories"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M7.5 12h9"/></svg>Stories</button>
+    <button id="navProfile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Profile</button>
   </nav>
   <div class="toast" id="toast"></div>
 </div>
@@ -204,7 +234,7 @@
 
   const $ = (id) => document.getElementById(id);
   const DB = "tilawa-snap", DAY = 24*3600e3;
-  const COLORS = ["#FFFFFF","#E9C77A","#FF5C7A","#5CE1E6","#7CFF8B","#111111"];
+  const COLORS = ["#FFFFFF","#FFFC00","#FF5C7A","#5CE1E6","#7CFF8B","#111111"];
   const FILTER_NAMES = ["Original","Warm","Cool","Mono","Noir","Vintage","Vivid","Dusk","Bright","Fade"];
   const FILTERS = [
     ["Original",""],["Warm","sepia(.25) saturate(1.2)"],["Cool","hue-rotate(-12deg) saturate(1.1) brightness(1.03)"],
@@ -269,7 +299,7 @@
     finally{ $("authGo").disabled=false; }
   }
   function enterApp(uid){
-    S.uid = uid;
+    S.uid = uid; AVT = loadAvatar();
     $("nav").hidden=false;
     show("camera");
     purgeStories();
@@ -432,19 +462,23 @@
 
   /* ---------- navigation ---------- */
   function show(name){
-    ["auth","rules","camera","review","memories","stories","viewer"].forEach(n=>$(n).classList.toggle("on", n===name));
+    ["auth","rules","camera","review","memories","stories","viewer","profile"].forEach(n=>$(n).classList.toggle("on", n===name));
     $("nav").hidden = name==="auth" || name==="review" || name==="viewer";
     $("navCam").classList.toggle("on", name==="camera");
     $("navMem").classList.toggle("on", name==="memories");
     $("navStories").classList.toggle("on", name==="stories");
+    $("navProfile").classList.toggle("on", name==="profile");
     if(name==="camera"){ startCam(); }
     if(name!=="camera") stopCam();
     if(name==="memories") renderMemories();
     if(name==="stories") renderStories();
+    if(name==="profile") renderProfile();
   }
   $("navCam").onclick=()=>show("camera");
   $("navMem").onclick=()=>show("memories");
   $("navStories").onclick=()=>show("stories");
+  $("navProfile").onclick=()=>show("profile");
+  $("pSignOut").onclick=signOutNow;
   $("signOut").onclick=signOutNow;
 
   /* ---------- auth screen wiring ---------- */
@@ -453,13 +487,82 @@
   $("authGo").onclick=submitAuth;
   $("pass").addEventListener("keydown",e=>{ if(e.key==="Enter") submitAuth(); });
 
+  /* ---------- avatar (Bitmoji-style, drawn in code) ---------- */
+  const AV_SKIN = ["#F6D3B3","#E8B98F","#C98B5E","#9A6140","#5E3A24"];
+  const AV_HAIR = ["Short","Long","Bun","Curly"];
+  const AV_HAIR_COLOR = ["#1B1B1B","#6B3E1F","#D9A441","#B5B5B5","#E8553D"];
+  const AV_OUTFIT = ["Hoodie","Tee","Jacket","Dress"];
+  const AV_OUTFIT_COLOR = ["#FFFC00","#1E90FF","#FF4D6D","#FFFFFF","#2B2B2B","#7CFF8B"];
+  const AV_DEFAULT = {skin:0, hair:0, hairColor:0, outfit:0, outfitColor:0};
+  let AVT = {...AV_DEFAULT};
+  function avKey(){ return "snaplight.avatar." + (S.uid || "guest"); }
+  function loadAvatar(){ try{ return Object.assign({}, AV_DEFAULT, JSON.parse(localStorage.getItem(avKey()) || "{}")); }catch(e){ return {...AV_DEFAULT}; } }
+  function saveAvatar(){ try{ localStorage.setItem(avKey(), JSON.stringify(AVT)); }catch(e){} }
+  function avatarSVG(a){
+    const sk = AV_SKIN[a.skin], hc = AV_HAIR_COLOR[a.hairColor], oc = AV_OUTFIT_COLOR[a.outfitColor];
+    const shortHair = `<path d="M58 96 Q56 38 100 36 Q144 38 142 96 Q130 66 100 64 Q70 66 58 96Z" fill="${hc}"/>`;
+    const hair = [
+      shortHair,
+      `<path d="M54 100 Q50 34 100 32 Q150 34 146 100 L154 154 L134 144 L132 92 Q100 62 68 92 L66 144 L46 154Z" fill="${hc}"/>`,
+      shortHair + `<circle cx="100" cy="28" r="15" fill="${hc}"/>`,
+      [[66,72],[76,52],[100,44],[124,52],[134,72]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="15" fill="${hc}"/>`).join("") + `<path d="M60 92 Q100 58 140 92 Q100 74 60 92Z" fill="${hc}"/>`
+    ][a.hair];
+    const body = [
+      `<path d="M46 214 Q48 150 100 146 Q152 150 154 214 Z" fill="${oc}"/><path d="M84 146 Q100 166 116 146" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/>`,
+      `<path d="M52 214 Q54 150 100 146 Q146 150 148 214 Z" fill="${oc}"/><path d="M52 176 L30 150 L38 138 L60 160Z M148 176 L170 150 L162 138 L140 160Z" fill="${oc}"/>`,
+      `<path d="M46 214 Q48 150 100 146 Q152 150 154 214 Z" fill="${oc}"/><path d="M100 146 L100 214" stroke="#111" stroke-width="3"/><path d="M84 146 L100 176 L116 146" fill="none" stroke="#111" stroke-width="3"/>`,
+      `<path d="M62 214 Q70 150 100 146 Q130 150 138 214 Z" fill="${oc}"/><path d="M84 146 Q100 160 116 146" fill="none" stroke="#111" stroke-width="3"/>`
+    ][a.outfit];
+    return `<svg viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
+      ${body}
+      <rect x="90" y="124" width="20" height="26" fill="${sk}"/>
+      <circle cx="100" cy="92" r="44" fill="${sk}"/>
+      ${hair}
+      <circle cx="84" cy="96" r="4.5" fill="#111"/><circle cx="116" cy="96" r="4.5" fill="#111"/>
+      <path d="M86 112 Q100 122 114 112" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/>
+    </svg>`;
+  }
+  function renderBuilder(){
+    const groups = [
+      ["Skin", "swatch", AV_SKIN, "skin"],
+      ["Hair style", "chip", AV_HAIR, "hair"],
+      ["Hair colour", "swatch", AV_HAIR_COLOR, "hairColor"],
+      ["Outfit", "chip", AV_OUTFIT, "outfit"],
+      ["Outfit colour", "swatch", AV_OUTFIT_COLOR, "outfitColor"]
+    ];
+    const box = $("builder"); box.innerHTML = "";
+    groups.forEach(([label, kind, opts, key])=>{
+      const wrap = document.createElement("div");
+      const lb = document.createElement("span"); lb.className = "bl"; lb.textContent = label; wrap.appendChild(lb);
+      const row = document.createElement("div"); row.className = kind==="swatch" ? "swatches" : "chips";
+      opts.forEach((v,i)=>{
+        const b = document.createElement("button"); b.type = "button";
+        if(kind==="swatch") b.style.background = v; else b.textContent = v;
+        if(AVT[key]===i) b.classList.add("on");
+        b.onclick = ()=>{ AVT[key]=i; saveAvatar(); renderProfile(); };
+        row.appendChild(b);
+      });
+      wrap.appendChild(row); box.appendChild(wrap);
+    });
+  }
+  function renderProfile(){
+    $("pAvatar").innerHTML = avatarSVG(AVT);
+    $("pName").textContent = (S.user && S.user.displayName) || "Your name";
+    $("pEmail").textContent = (S.user && S.user.email) || "";
+    Promise.all([all("memories"), all("stories")]).then(([m,s])=>{
+      $("pMem").textContent = m.filter(x=>x.uid===(S.uid||"guest")).length;
+      $("pSto").textContent = s.filter(x=>x.uid===(S.uid||"guest")).length;
+    }).catch(()=>{});
+    renderBuilder();
+  }
+
   /* ---------- sign-in gate: sign in, then agree to the rules, then the app ---------- */
   const RULES_V = "v1";
   function agreedKey(uid){ return "snaplight.agreed." + RULES_V + "." + uid; }
   function hasAgreed(uid){ try{ return localStorage.getItem(agreedKey(uid))==="1"; }catch(e){ return false; } }
   function gate(u){
     if(!u){ S.uid=null; show("auth"); return; }
-    S.uid=u.uid;
+    S.uid=u.uid; S.user=u;
     if(hasAgreed(u.uid)){ enterApp(u.uid); }
     else { $("agree").checked=false; $("agreeGo").disabled=true; show("rules"); }
   }
