@@ -205,6 +205,7 @@
   const $ = (id) => document.getElementById(id);
   const DB = "tilawa-snap", DAY = 24*3600e3;
   const COLORS = ["#FFFFFF","#E9C77A","#FF5C7A","#5CE1E6","#7CFF8B","#111111"];
+  const FILTER_NAMES = ["Original","Warm","Cool","Mono","Noir","Vintage","Vivid","Dusk","Bright","Fade"];
   const FILTERS = [
     ["Original",""],["Warm","sepia(.25) saturate(1.2)"],["Cool","hue-rotate(-12deg) saturate(1.1) brightness(1.03)"],
     ["Mono","grayscale(1) contrast(1.1)"],["Noir","grayscale(1) contrast(1.35) brightness(.95)"],["Vintage","sepia(.5) contrast(.9) brightness(1.05)"],
@@ -223,7 +224,7 @@
 
   /* ---------- sign in (Firebase Auth) ---------- */
   async function loadAuth(){
-    if(!configured){ return null; }
+    if(!configured){ window.__authErr = "the Firebase settings are missing"; return null; }
     try{
       const app = await getApp();
       const m = await import(`${SDK}/firebase-auth.js`);
@@ -231,7 +232,7 @@
       S.fa = m;
       S.auth = auth;
       return auth;
-    }catch(e){ console.warn("Auth unavailable", e); return null; }
+    }catch(e){ console.warn("Auth unavailable", e); window.__authErr = (e && (e.code || e.message)) || "unknown error"; return null; }
   }
   function setAuthMode(mode){
     S.authMode = mode;
@@ -246,6 +247,8 @@
     if(c.includes("email-already-in-use")) return "That email already has an account. Try logging in.";
     if(c.includes("invalid-email")) return "Please enter a valid email.";
     if(c.includes("weak-password")) return "Password needs at least 6 characters.";
+    if(c.includes("operation-not-allowed")) return "Email sign-in is turned off in Firebase (Authentication → Sign-in method).";
+    if(c.includes("unauthorized-domain")) return "This website is not allowed in Firebase yet (Authentication → Settings → Authorized domains).";
     if(c.includes("network")) return "No connection. Check your internet and try again.";
     return "Something went wrong. Please try again.";
   }
@@ -287,14 +290,33 @@
   function stopCam(){ if(S.stream){ S.stream.getTracks().forEach(t=>t.stop()); S.stream=null; } }
   function camFail(){ $("camMsg").hidden=false; $("camMsg").textContent="Camera is not available. Tap the upload button to pick a photo."; $("preview").style.display="none"; }
 
+  const clamp = v => v < 0 ? 0 : v > 255 ? 255 : v;
+  const lum = (r,g,b) => 0.3*r + 0.59*g + 0.11*b;
+  const FX = {
+    Warm:    (r,g,b) => [clamp(r*1.08+10), clamp(g*1.02), clamp(b*0.9)],
+    Cool:    (r,g,b) => [clamp(r*0.92), clamp(g*1.0), clamp(b*1.1+8)],
+    Mono:    (r,g,b) => { const y=lum(r,g,b); return [y,y,y]; },
+    Noir:    (r,g,b) => { const y=clamp((lum(r,g,b)-128)*1.35+128)*0.95; return [y,y,y]; },
+    Vintage: (r,g,b) => { const sr=clamp(.393*r+.769*g+.189*b), sg=clamp(.349*r+.686*g+.168*b), sb=clamp(.272*r+.534*g+.131*b);
+                          return [clamp((sr*.6+r*.4-128)*.9+128), clamp((sg*.6+g*.4-128)*.9+128), clamp((sb*.6+b*.4-128)*.9+128)]; },
+    Vivid:   (r,g,b) => { const y=lum(r,g,b); return [clamp(y+(r-y)*1.6), clamp(y+(g-y)*1.6), clamp(y+(b-y)*1.6)]; },
+    Dusk:    (r,g,b) => { const y=lum(r,g,b); const s=(c)=>y+(c-y)*0.85; return [clamp((s(r)-128)*1.1+128)*0.92, clamp((s(g)-128)*1.1+128)*0.92, clamp((s(b)-128)*1.1+128)*0.92]; },
+    Bright:  (r,g,b) => [clamp((r*1.12-128)*0.95+128), clamp((g*1.12-128)*0.95+128), clamp((b*1.12-128)*0.95+128)],
+    Fade:    (r,g,b) => { const y=lum(r,g,b); const s=(c)=>y+(c-y)*0.7; return [clamp(((s(r)-128)*0.85+128)*1.08), clamp(((s(g)-128)*0.85+128)*1.08), clamp(((s(b)-128)*0.85+128)*1.08)]; }
+  };
+  function applyFilter(ctx, w, h, name){
+    if(!name || !FX[name]) return;
+    const img = ctx.getImageData(0,0,w,h), d = img.data, f = FX[name];
+    for(let i=0;i<d.length;i+=4){ const o=f(d[i],d[i+1],d[i+2]); d[i]=o[0]; d[i+1]=o[1]; d[i+2]=o[2]; }
+    ctx.putImageData(img,0,0);
+  }
   function wrap(ctx, text, max){ const words=text.split(/\s+/); const lines=[]; let cur=""; words.forEach(w=>{ const t=cur?cur+" "+w:w; if(ctx.measureText(t).width>max && cur){ lines.push(cur); cur=w; } else cur=t; }); if(cur) lines.push(cur); return lines; }
   function render(source, w, h){
     const c=document.createElement("canvas"); c.width=w; c.height=h; const ctx=c.getContext("2d");
-    ctx.filter=S.filter||"none";
     const sw=source.videoWidth||source.naturalWidth, sh=source.videoHeight||source.naturalHeight;
     const s=Math.max(w/sw,h/sh), dw=sw*s, dh=sh*s;
     ctx.drawImage(source,(w-dw)/2,(h-dh)/2,dw,dh);
-    ctx.filter="none";
+    applyFilter(ctx, w, h, S.filter);
     const txt=S.text.trim();
     if(txt){
       const size=Math.round(w*0.085); ctx.font="800 "+size+"px Georgia, serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
@@ -313,7 +335,7 @@
   function refreshOverlay(){ const o=$("overlayText"); o.textContent=S.text; o.style.color=S.color; o.style.display=S.text?"block":"none"; }
 
   COLORS.forEach(c=>{ const b=document.createElement("button"); b.className="swatch"; b.style.background=c; b.setAttribute("aria-label","Text colour"); b.onclick=()=>{ S.color=c; refreshOverlay(); }; $("colors").appendChild(b); });
-  FILTERS.forEach((f,i)=>{ const b=document.createElement("button"); b.className="pill"+(i===0?" on":""); b.textContent=f[0]; b.onclick=()=>{ S.filter=f[1]; [...$("filters").children].forEach(x=>x.classList.remove("on")); b.classList.add("on"); }; $("filters").appendChild(b); });
+  FILTERS.forEach((f,i)=>{ const b=document.createElement("button"); b.className="pill"+(i===0?" on":""); b.textContent=f[0]; b.onclick=()=>{ S.filter=f[0]; [...$("filters").children].forEach(x=>x.classList.remove("on")); b.classList.add("on"); }; $("filters").appendChild(b); });
   $("textBtn").onclick=()=>{ const i=$("textInput"); if(i.style.display!=="block"){ i.style.display="block"; i.value=S.text; i.focus(); } else { S.text=i.value; i.style.display="none"; refreshOverlay(); } };
   $("textInput").addEventListener("input",function(){ S.text=this.value; refreshOverlay(); });
   $("textInput").addEventListener("keydown",function(e){ if(e.key==="Enter"){ this.style.display="none"; refreshOverlay(); } });
@@ -461,7 +483,7 @@
     if(!auth){
       show("auth");
       $("authGo").disabled=true;
-      $("authMsg").textContent = "Sign-in is not set up yet, so the app can't open. Please try again later.";
+      $("authMsg").textContent = "Sign-in is not set up yet (" + (window.__authErr || "unknown") + "). The app can't open until it is fixed.";
       return;
     }
     S.fa.onAuthStateChanged(auth, gate);
