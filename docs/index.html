@@ -10,36 +10,64 @@
   :root{color-scheme:dark;--bg:#050A12;--ink:#F4F1EA;--muted:#9AA3B2;--gold:#E9C77A;--gold2:#B8893A;--card:#0E1626;--line:rgba(233,199,122,.22)}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden;user-select:none}
-  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-  #app{position:fixed;inset:0;display:flex;flex-direction:column}
-  .screen{position:absolute;inset:0;display:none}
+  button,input{font:inherit;color:inherit}
+  button{background:none;border:0;cursor:pointer}
+  .screen{position:absolute;inset:0;display:none;overflow-y:auto}
   .screen.on{display:block}
+  .gold{background:linear-gradient(180deg,#F3DA96,#C9A24A);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .brand{font:700 20px Georgia,serif}
+  .btn{padding:14px 18px;border-radius:14px;font-weight:700;width:100%;background:linear-gradient(180deg,#F3DA96,#C9A24A);color:#1A1206}
+  .btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+  .btn.danger{background:#2A1216;color:#FF8FA3;border:1px solid rgba(255,143,163,.3)}
+  .field{width:100%;padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--ink);outline:0;margin-bottom:12px}
+  .field:focus{border-color:var(--gold)}
+  .msg{min-height:20px;font-size:14px;color:#FF8FA3;margin:6px 0 10px;text-align:center}
+  /* Auth */
+  #auth{background:radial-gradient(circle at 50% 20%,#14110A,#050A12 70%);padding:calc(env(safe-area-inset-top,0px) + 40px) 24px 30px}
+  #auth h1{font:700 34px Georgia,serif;text-align:center;margin:10px 0 4px}
+  #auth .sub{color:var(--muted);text-align:center;margin:0 0 26px}
+  .tabs{display:flex;background:var(--card);border-radius:14px;padding:4px;margin-bottom:18px;border:1px solid var(--line)}
+  .tabs button{flex:1;padding:10px;border-radius:11px;color:var(--muted);font-weight:600}
+  .tabs button.on{background:linear-gradient(180deg,#F3DA96,#C9A24A);color:#1A1206}
+  .link{display:block;text-align:center;margin:16px auto 0;color:var(--muted);font-size:14px;text-decoration:underline}
   /* Camera */
   #camera{background:#000}
   #preview{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  #overlayText{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font:800 34px/1.15 Georgia,serif;color:#fff;text-align:center;text-shadow:0 2px 14px rgba(0,0,0,.6);max-width:86%;white-space:pre-wrap;pointer-events:none}
+  #overlayText{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font:800 34px/1.15 Georgia,serif;color:#fff;text-align:center;text-shadow:0 2px 14px rgba(0,0,0,.6);max-width:86%;white-space:pre-wrap;pointer-events:none;display:none}
   #textInput{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:86%;background:transparent;border:0;outline:0;font:800 34px/1.15 Georgia,serif;color:#fff;text-align:center;text-shadow:0 2px 14px rgba(0,0,0,.6);display:none}
   .top{position:absolute;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 10px;display:flex;justify-content:space-between;align-items:center;z-index:5}
   .chip{width:42px;height:42px;border-radius:50%;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-  .brand{font:700 20px Georgia,serif;letter-spacing:.02em;background:linear-gradient(180deg,#F3DA96,#C9A24A);-webkit-background-clip:text;background-clip:text;color:transparent}
   .colors{position:absolute;right:12px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:5}
   .swatch{width:26px;height:26px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.4)}
-  .filters{position:absolute;left:0;right:0;bottom:150px;display:flex;justify-content:center;gap:10px;z-index:5}
-  .pill{padding:7px 14px;border-radius:999px;background:rgba(0,0,0,.4);font-size:13px;font-weight:600;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .filters{position:absolute;left:0;right:0;bottom:158px;display:flex;gap:8px;overflow-x:auto;padding:0 14px;z-index:5;scrollbar-width:none}
+  .filters::-webkit-scrollbar{display:none}
+  .pill{flex:0 0 auto;padding:7px 14px;border-radius:999px;background:rgba(0,0,0,.45);font-size:13px;font-weight:600;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
   .pill.on{background:linear-gradient(180deg,#F3DA96,#C9A24A);color:#1A1206}
   .shutter{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);transform:translateX(-50%);width:82px;height:82px;border-radius:50%;border:5px solid #fff;background:rgba(255,255,255,.08);z-index:5}
   .shutter::after{content:"";position:absolute;inset:8px;border-radius:50%;background:#fff;transition:transform .12s}
   .shutter:active::after{transform:scale(.88)}
+  .side{position:absolute;left:18px;bottom:calc(env(safe-area-inset-bottom,0px) + 104px);z-index:5;width:54px;height:54px;border-radius:50%;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center}
+  .storyToggle{position:absolute;right:18px;bottom:calc(env(safe-area-inset-bottom,0px) + 104px);z-index:5;padding:10px 14px;border-radius:999px;background:rgba(0,0,0,.45);font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px}
+  .dot{width:10px;height:10px;border-radius:50%;border:2px solid #fff}
+  .storyToggle.on .dot{background:var(--gold);border-color:var(--gold)}
   #camMsg{position:absolute;left:0;right:0;top:45%;text-align:center;color:var(--muted);padding:0 30px;font-size:14px;z-index:4}
-  .side{position:absolute;left:18px;bottom:calc(env(safe-area-inset-bottom,0px) + 104px);z-index:5;width:54px;height:54px;border-radius:50%;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center}
-  /* Stories list */
-  #stories{background:linear-gradient(180deg,#0B1322,var(--bg));padding:calc(env(safe-area-inset-top,0px) + 18px) 18px 110px;overflow-y:auto}
-  #stories h1{font:700 30px Georgia,serif;margin:6px 0 16px;background:linear-gradient(180deg,#F3DA96,#C9A24A);-webkit-background-clip:text;background-clip:text;color:transparent}
+  /* Review */
+  #review{background:#000}
+  #review img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+  .actions{position:absolute;left:0;right:0;bottom:0;padding:16px 16px calc(env(safe-area-inset-bottom,0px) + 18px);background:linear-gradient(180deg,transparent,rgba(5,10,18,.92) 35%);display:grid;grid-template-columns:1fr 1fr;gap:10px;z-index:6}
+  .actions .wide{grid-column:1 / -1}
+  /* Stories / Memories lists */
+  .page{background:linear-gradient(180deg,#0B1322,var(--bg));padding:calc(env(safe-area-inset-top,0px) + 18px) 18px 110px;min-height:100%}
+  .page h1{font:700 30px Georgia,serif;margin:6px 0 16px}
   .bubble{display:flex;align-items:center;gap:14px;padding:12px;border-radius:18px;background:var(--card);border:1px solid var(--line);margin-bottom:12px;width:100%;text-align:left}
   .bubble img{width:62px;height:62px;border-radius:14px;object-fit:cover;border:2px solid var(--gold)}
   .bubble .t{font-weight:700}
   .bubble .s{color:var(--muted);font-size:13px;margin-top:3px}
-  .empty{color:var(--muted);text-align:center;margin-top:80px;line-height:1.7}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .grid button{aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:var(--card);border:1px solid var(--line);padding:0}
+  .grid img{width:100%;height:100%;object-fit:cover;display:block}
+  .empty{color:var(--muted);text-align:center;margin-top:70px;line-height:1.7}
+  .head{display:flex;justify-content:space-between;align-items:center}
   /* Viewer */
   #viewer{background:#000}
   #viewer img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
@@ -48,16 +76,17 @@
   .bars div i{display:block;height:100%;width:0;background:#fff}
   .viewhead{position:absolute;top:calc(env(safe-area-inset-top,0px) + 22px);left:14px;right:14px;display:flex;justify-content:space-between;align-items:center;z-index:6}
   .tap{position:absolute;top:0;bottom:0;width:50%;z-index:5}
-  /* Bottom bar */
-  .nav{position:absolute;left:0;right:0;bottom:0;height:calc(env(safe-area-inset-bottom,0px) + 70px);padding-bottom:env(safe-area-inset-bottom,0px);display:flex;justify-content:space-around;align-items:center;background:rgba(5,10,18,.85);border-top:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);z-index:10}
-  .nav button{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--muted);min-width:72px}
+  .memBar{position:absolute;left:0;right:0;bottom:0;padding:14px 16px calc(env(safe-area-inset-bottom,0px) + 18px);display:grid;grid-template-columns:1fr 1fr;gap:10px;background:linear-gradient(180deg,transparent,rgba(5,10,18,.92) 35%);z-index:6}
+  /* Bottom nav */
+  .nav{position:absolute;left:0;right:0;bottom:0;height:calc(env(safe-area-inset-bottom,0px) + 70px);padding-bottom:env(safe-area-inset-bottom,0px);display:flex;justify-content:space-around;align-items:center;background:rgba(5,10,18,.86);border-top:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);z-index:10}
+  .nav button{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--muted);min-width:64px}
   .nav button.on{color:var(--gold)}
-  .nav button[disabled]{opacity:.45}
-  .toast{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 90px);transform:translateX(-50%);background:rgba(0,0,0,.75);padding:9px 16px;border-radius:999px;font-size:13px;opacity:0;transition:opacity .2s;z-index:20;pointer-events:none;white-space:nowrap}
+  .nav button[disabled]{opacity:.4}
+  .toast{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 92px);transform:translateX(-50%);background:rgba(0,0,0,.8);padding:10px 16px;border-radius:999px;font-size:13px;opacity:0;transition:opacity .2s;z-index:30;pointer-events:none;white-space:nowrap}
   .toast.on{opacity:1}
   /* Intro */
   #intro{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,#14110A,#050A12 70%);animation:introOut .35s ease .75s forwards}
-  #intro b{font:800 96px Georgia,serif;background:linear-gradient(180deg,#F3DA96,#C9A24A 60%,#8C6A2A);-webkit-background-clip:text;background-clip:text;color:transparent;transform:scale(.7);opacity:0;animation:pop .45s cubic-bezier(.2,.7,.2,1) forwards;position:relative}
+  #intro b{font:800 96px Georgia,serif;background:linear-gradient(180deg,#F3DA96,#C9A24A 60%,#8C6A2A);-webkit-background-clip:text;background-clip:text;color:transparent;transform:scale(.7);opacity:0;animation:pop .45s cubic-bezier(.2,.7,.2,1) forwards;position:relative;overflow:hidden}
   #intro b::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,240,200,.5),transparent);transform:skewX(-18deg);animation:sweep .4s ease-in-out .3s forwards}
   @keyframes pop{to{transform:scale(1);opacity:1}}
   @keyframes sweep{to{left:120%}}
@@ -66,14 +95,27 @@
 </head>
 <body>
 <div id="intro"><b>S</b></div>
-<div id="app">
+<div id="app" style="position:fixed;inset:0">
+
+  <!-- Log in / sign up -->
+  <section id="auth" class="screen">
+    <h1 class="gold">Tilawa</h1>
+    <p class="sub">Snap your moments. Keep what matters.</p>
+    <div class="tabs"><button id="tabIn" class="on">Log in</button><button id="tabUp">Sign up</button></div>
+    <input class="field" id="name" placeholder="Your name" autocomplete="name" hidden>
+    <input class="field" id="email" type="email" placeholder="Email" autocomplete="email">
+    <input class="field" id="pass" type="password" placeholder="Password (6+ characters)" autocomplete="current-password">
+    <div class="msg" id="authMsg"></div>
+    <button class="btn" id="authGo">Log in</button>
+    <button class="link" id="guest">Continue without an account</button>
+  </section>
 
   <!-- Camera -->
-  <section id="camera" class="screen on">
+  <section id="camera" class="screen">
     <video id="preview" playsinline muted autoplay></video>
     <div class="top">
       <button class="chip" id="flipBtn" aria-label="Flip camera"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 7h11l-3-3M20 17H9l3 3"/></svg></button>
-      <div class="brand">Tilawa</div>
+      <div class="brand gold">Tilawa</div>
       <button class="chip" id="uploadBtn" aria-label="Upload a photo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg></button>
     </div>
     <div id="camMsg" hidden></div>
@@ -86,194 +128,305 @@
     <input type="file" id="fileIn" accept="image/*" hidden>
   </section>
 
-  <!-- Stories -->
-  <section id="stories" class="screen">
-    <h1>Stories</h1>
-    <div id="myStories"></div>
-    <div id="storyList"></div>
+  <!-- Review: save, send, post to story, or delete -->
+  <section id="review" class="screen">
+    <img id="rimg" alt="">
+    <div class="actions">
+      <button class="btn" id="rSave">Save</button>
+      <button class="btn ghost" id="rSend">Send</button>
+      <button class="btn ghost wide" id="rStory">Add to my story</button>
+      <button class="btn danger wide" id="rDelete">Delete</button>
+    </div>
   </section>
 
-  <!-- Viewer -->
+  <!-- Memories -->
+  <section id="memories" class="screen">
+    <div class="page">
+      <div class="head"><h1 class="gold" style="margin:6px 0 16px">Memories</h1><button class="link" id="signOut" style="margin:0;font-size:13px">Sign out</button></div>
+      <div class="grid" id="memGrid"></div>
+      <div class="empty" id="memEmpty" hidden>No saved photos yet.<br>Take a photo and tap Save.</div>
+    </div>
+  </section>
+
+  <!-- Stories -->
+  <section id="stories" class="screen">
+    <div class="page">
+      <h1 class="gold">Stories</h1>
+      <div id="storyList"></div>
+      <div class="empty" id="storyEmpty" hidden>No stories yet.<br>Add a photo to your story and it will show here for 24 hours.</div>
+    </div>
+  </section>
+
+  <!-- Viewer (stories and memories) -->
   <section id="viewer" class="screen">
     <div class="bars" id="bars"></div>
-    <div class="viewhead"><span id="vwho" class="brand" style="font-size:16px">Tilawa</span><button class="chip" id="closeView" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="viewhead"><span class="brand gold" style="font-size:16px">Tilawa</span><button class="chip" id="closeView" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <img id="vimg" alt="">
     <div class="tap" style="left:0" id="tapPrev"></div>
     <div class="tap" style="right:0" id="tapNext"></div>
+    <div class="memBar" id="memBar" hidden>
+      <button class="btn ghost" id="mSend">Send</button>
+      <button class="btn danger" id="mDelete">Delete</button>
+    </div>
   </section>
 
-  <nav class="nav" id="nav">
-    <button id="navChat" disabled><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1.1-4.6A8 8 0 1121 12z"/></svg>Chat</button>
+  <nav class="nav" id="nav" hidden>
+    <button id="navChat" disabled><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1.1-4.6A8 8 0 1121 12z"/></svg>Chat</button>
+    <button id="navMem"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 15l5-4 4 3 3-2 6 5"/></svg>Memories</button>
     <button id="navCam" class="on"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="3"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l1.5-2.5h5L16 7"/></svg>Camera</button>
-    <button id="navStories"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M7.5 12h9"/></svg>Stories</button>
+    <button id="navStories"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M7.5 12h9"/></svg>Stories</button>
   </nav>
   <div class="toast" id="toast"></div>
 </div>
 
-<script>
-(function(){
-  "use strict";
-  var $ = function(id){ return document.getElementById(id); };
-  var DB = "tilawa-snap", STORE = "stories", DAY = 24*3600e3;
-  var COLORS = ["#FFFFFF","#E9C77A","#FF5C7A","#5CE1E6","#7CFF8B","#111111"];
-  var FILTERS = [["Original",""],["Warm","sepia(.25) saturate(1.2)"],["Mono","grayscale(1) contrast(1.1)"],["Dusk","contrast(1.1) brightness(.92) saturate(.85)"]];
-  var state = { facing: "environment", stream: null, color: "#FFFFFF", filter: "", text: "", viewing: [], vi: 0, timer: null };
+<script type="module">
+  import { getApp, SDK, configured } from "./fb.js";
 
-  function toast(msg){ var t=$("toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove("on");},1600); }
+  const $ = (id) => document.getElementById(id);
+  const DB = "tilawa-snap", DAY = 24*3600e3;
+  const COLORS = ["#FFFFFF","#E9C77A","#FF5C7A","#5CE1E6","#7CFF8B","#111111"];
+  const FILTERS = [
+    ["Original",""],["Warm","sepia(.25) saturate(1.2)"],["Cool","hue-rotate(-12deg) saturate(1.1) brightness(1.03)"],
+    ["Mono","grayscale(1) contrast(1.1)"],["Noir","grayscale(1) contrast(1.35) brightness(.95)"],["Vintage","sepia(.5) contrast(.9) brightness(1.05)"],
+    ["Vivid","saturate(1.6) contrast(1.1)"],["Dusk","contrast(1.1) brightness(.92) saturate(.85)"],["Bright","brightness(1.12) contrast(.95)"],["Fade","contrast(.85) brightness(1.08) saturate(.7)"]
+  ];
+  const S = { uid: null, facing: "environment", stream: null, color: "#FFFFFF", filter: "", text: "", pending: null, viewing: [], vi: 0, timer: null, mode: "stories", current: null, authMode: "in", auth: null, fa: null };
 
-  /* ---- storage (IndexedDB, photos last 24 hours) ---- */
-  function openDB(){ return new Promise(function(res,rej){ var r=indexedDB.open(DB,1); r.onupgradeneeded=function(){ r.result.createObjectStore(STORE,{keyPath:"id"}); }; r.onsuccess=function(){res(r.result);}; r.onerror=function(){rej(r.error);}; }); }
-  function putStory(s){ return openDB().then(function(db){ return new Promise(function(res,rej){ var tx=db.transaction(STORE,"readwrite"); tx.objectStore(STORE).put(s); tx.oncomplete=res; tx.onerror=function(){rej(tx.error);}; }); }); }
-  function allStories(){ return openDB().then(function(db){ return new Promise(function(res,rej){ var q=db.transaction(STORE,"readonly").objectStore(STORE).getAll(); q.onsuccess=function(){res(q.result||[]);}; q.onerror=function(){rej(q.error);}; }); }); }
-  function purgeOld(){ return allStories().then(function(all){ var now=Date.now(); var old=all.filter(function(s){return now-s.t>DAY;}); if(!old.length) return; return openDB().then(function(db){ var st=db.transaction(STORE,"readwrite").objectStore(STORE); old.forEach(function(s){st.delete(s.id);}); }); }).catch(function(){}); }
+  function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("on"),1800); }
 
-  /* ---- camera ---- */
+  /* ---------- storage (IndexedDB) ---------- */
+  function openDB(){ return new Promise((res,rej)=>{ const r=indexedDB.open(DB,2); r.onupgradeneeded=()=>{ const db=r.result; if(!db.objectStoreNames.contains("stories")) db.createObjectStore("stories",{keyPath:"id"}); if(!db.objectStoreNames.contains("memories")) db.createObjectStore("memories",{keyPath:"id"}); }; r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }); }
+  async function put(store, obj){ const db=await openDB(); return new Promise((res,rej)=>{ const tx=db.transaction(store,"readwrite"); tx.objectStore(store).put(obj); tx.oncomplete=res; tx.onerror=()=>rej(tx.error); }); }
+  async function del(store, id){ const db=await openDB(); return new Promise((res,rej)=>{ const tx=db.transaction(store,"readwrite"); tx.objectStore(store).delete(id); tx.oncomplete=res; tx.onerror=()=>rej(tx.error); }); }
+  async function all(store){ const db=await openDB(); return new Promise((res,rej)=>{ const q=db.transaction(store,"readonly").objectStore(store).getAll(); q.onsuccess=()=>res(q.result||[]); q.onerror=()=>rej(q.error); }); }
+  async function purgeStories(){ const now=Date.now(); const list=await all("stories"); for(const s of list){ if(now-s.t>DAY) await del("stories", s.id); } }
+
+  /* ---------- sign in (Firebase Auth) ---------- */
+  async function loadAuth(){
+    if(!configured){ return null; }
+    try{
+      const app = await getApp();
+      const m = await import(`${SDK}/firebase-auth.js`);
+      const auth = m.getAuth(app);
+      S.fa = m;
+      S.auth = auth;
+      return auth;
+    }catch(e){ console.warn("Auth unavailable", e); return null; }
+  }
+  function setAuthMode(mode){
+    S.authMode = mode;
+    $("tabIn").classList.toggle("on", mode==="in"); $("tabUp").classList.toggle("on", mode==="up");
+    $("name").hidden = mode!=="up";
+    $("authGo").textContent = mode==="in" ? "Log in" : "Create account";
+    $("authMsg").textContent = "";
+  }
+  function friendlyError(e){
+    const c = (e && e.code) || "";
+    if(c.includes("invalid-credential")||c.includes("wrong-password")||c.includes("user-not-found")) return "Email or password is not right.";
+    if(c.includes("email-already-in-use")) return "That email already has an account. Try logging in.";
+    if(c.includes("invalid-email")) return "Please enter a valid email.";
+    if(c.includes("weak-password")) return "Password needs at least 6 characters.";
+    if(c.includes("network")) return "No connection. Check your internet and try again.";
+    return "Something went wrong. Please try again.";
+  }
+  async function submitAuth(){
+    const email=$("email").value.trim(), pass=$("pass").value;
+    $("authMsg").textContent="";
+    if(!S.auth){ $("authMsg").textContent="Accounts are not set up yet. Continue without an account for now."; return; }
+    if(!email || pass.length<6){ $("authMsg").textContent="Enter your email and a password of 6+ characters."; return; }
+    $("authGo").disabled=true;
+    try{
+      if(S.authMode==="up"){
+        const cred = await S.fa.createUserWithEmailAndPassword(S.auth, email, pass);
+        const nm = $("name").value.trim(); if(nm) await S.fa.updateProfile(cred.user, {displayName: nm});
+      } else {
+        await S.fa.signInWithEmailAndPassword(S.auth, email, pass);
+      }
+    }catch(e){ $("authMsg").textContent = friendlyError(e); }
+    finally{ $("authGo").disabled=false; }
+  }
+  function enterApp(uid){
+    S.uid = uid;
+    $("nav").hidden=false;
+    show("camera");
+    purgeStories();
+  }
+  function signOutNow(){
+    if(S.auth && S.fa) S.fa.signOut(S.auth);
+    S.uid=null; stopCam(); show("auth");
+  }
+
+  /* ---------- camera ---------- */
   function startCam(){
-    if(state.stream){ state.stream.getTracks().forEach(function(t){t.stop();}); state.stream=null; }
+    stopCam();
     if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ camFail(); return; }
-    navigator.mediaDevices.getUserMedia({video:{facingMode:state.facing},audio:false}).then(function(s){
-      state.stream=s; $("preview").srcObject=s; $("camMsg").hidden=true; $("preview").style.display="block";
+    navigator.mediaDevices.getUserMedia({video:{facingMode:S.facing},audio:false}).then(s=>{
+      S.stream=s; $("preview").srcObject=s; $("preview").style.display="block"; $("camMsg").hidden=true;
     }).catch(camFail);
   }
+  function stopCam(){ if(S.stream){ S.stream.getTracks().forEach(t=>t.stop()); S.stream=null; } }
   function camFail(){ $("camMsg").hidden=false; $("camMsg").textContent="Camera is not available. Tap the upload button to pick a photo."; $("preview").style.display="none"; }
 
-  function drawToCanvas(source, w, h){
-    var c=document.createElement("canvas"); c.width=w; c.height=h;
-    var ctx=c.getContext("2d");
-    ctx.filter=state.filter||"none";
-    // cover-fit the source into the canvas
-    var sw=source.videoWidth||source.naturalWidth, sh=source.videoHeight||source.naturalHeight;
-    var s=Math.max(w/sw,h/sh), dw=sw*s, dh=sh*s;
+  function wrap(ctx, text, max){ const words=text.split(/\s+/); const lines=[]; let cur=""; words.forEach(w=>{ const t=cur?cur+" "+w:w; if(ctx.measureText(t).width>max && cur){ lines.push(cur); cur=w; } else cur=t; }); if(cur) lines.push(cur); return lines; }
+  function render(source, w, h){
+    const c=document.createElement("canvas"); c.width=w; c.height=h; const ctx=c.getContext("2d");
+    ctx.filter=S.filter||"none";
+    const sw=source.videoWidth||source.naturalWidth, sh=source.videoHeight||source.naturalHeight;
+    const s=Math.max(w/sw,h/sh), dw=sw*s, dh=sh*s;
     ctx.drawImage(source,(w-dw)/2,(h-dh)/2,dw,dh);
     ctx.filter="none";
-    var txt=state.text.trim();
+    const txt=S.text.trim();
     if(txt){
-      var size=Math.round(w*0.085); ctx.font="800 "+size+"px Georgia, serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
-      ctx.shadowColor="rgba(0,0,0,.6)"; ctx.shadowBlur=size*0.35; ctx.shadowOffsetY=size*0.05;
-      ctx.fillStyle=state.color;
-      var lines=wrap(ctx,txt,w*0.86);
-      var lh=size*1.15, y=h/2-(lines.length-1)*lh/2;
-      lines.forEach(function(l,i){ ctx.fillText(l,w/2,y+i*lh); });
+      const size=Math.round(w*0.085); ctx.font="800 "+size+"px Georgia, serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
+      ctx.shadowColor="rgba(0,0,0,.6)"; ctx.shadowBlur=size*0.35; ctx.shadowOffsetY=size*0.05; ctx.fillStyle=S.color;
+      const lines=wrap(ctx,txt,w*0.86); const lh=size*1.15; let y=h/2-(lines.length-1)*lh/2;
+      lines.forEach((l,i)=>ctx.fillText(l,w/2,y+i*lh));
     }
     return c.toDataURL("image/jpeg",0.9);
   }
-  function wrap(ctx,text,max){
-    var words=text.split(/\s+/), lines=[], cur="";
-    words.forEach(function(w){ var t=cur?cur+" "+w:w; if(ctx.measureText(t).width>max && cur){ lines.push(cur); cur=w; } else cur=t; });
-    if(cur) lines.push(cur); return lines;
-  }
-  function postImage(url){
-    var s={ id: String(Date.now())+Math.random().toString(36).slice(2,7), t: Date.now(), img: url };
-    return putStory(s).then(function(){ toast("Added to your story"); renderStories(); }).catch(function(){ toast("Could not save. Storage may be full."); });
-  }
   function takePhoto(){
-    var v=$("preview");
-    if(!state.stream || !v.videoWidth){ toast("Pick a photo instead"); $("fileIn").click(); return; }
-    var w=Math.min(1080, v.videoWidth), h=Math.round(w*v.videoHeight/v.videoWidth);
-    postImage(drawToCanvas(v,w,h));
+    const v=$("preview");
+    if(!S.stream || !v.videoWidth){ toast("Pick a photo instead"); $("fileIn").click(); return; }
+    const w=Math.min(1080,v.videoWidth), h=Math.round(w*v.videoHeight/v.videoWidth);
+    openReview(render(v,w,h));
   }
-  function refreshOverlay(){
-    var o=$("overlayText"); o.textContent=state.text; o.style.color=state.color; o.style.filter="";
-    o.style.display=state.text?"block":"none";
-  }
+  function refreshOverlay(){ const o=$("overlayText"); o.textContent=S.text; o.style.color=S.color; o.style.display=S.text?"block":"none"; }
 
-  /* ---- camera controls ---- */
-  COLORS.forEach(function(c){
-    var b=document.createElement("button"); b.className="swatch"; b.style.background=c; b.setAttribute("aria-label","Text colour");
-    b.onclick=function(){ state.color=c; refreshOverlay(); };
-    $("colors").appendChild(b);
-  });
-  FILTERS.forEach(function(f,i){
-    var b=document.createElement("button"); b.className="pill"+(i===0?" on":""); b.textContent=f[0];
-    b.onclick=function(){ state.filter=f[1]; [].forEach.call($("filters").children,function(x){x.classList.remove("on");}); b.classList.add("on"); toast(f[0]+" filter"); };
-    $("filters").appendChild(b);
-  });
-  $("textBtn").onclick=function(){
-    var i=$("textInput"); var on=i.style.display!=="block";
-    if(on){ i.style.display="block"; i.value=state.text; i.focus(); }
-    else { state.text=i.value; i.style.display="none"; refreshOverlay(); }
-  };
-  $("textInput").addEventListener("input",function(){ state.text=this.value; refreshOverlay(); });
+  COLORS.forEach(c=>{ const b=document.createElement("button"); b.className="swatch"; b.style.background=c; b.setAttribute("aria-label","Text colour"); b.onclick=()=>{ S.color=c; refreshOverlay(); }; $("colors").appendChild(b); });
+  FILTERS.forEach((f,i)=>{ const b=document.createElement("button"); b.className="pill"+(i===0?" on":""); b.textContent=f[0]; b.onclick=()=>{ S.filter=f[1]; [...$("filters").children].forEach(x=>x.classList.remove("on")); b.classList.add("on"); }; $("filters").appendChild(b); });
+  $("textBtn").onclick=()=>{ const i=$("textInput"); if(i.style.display!=="block"){ i.style.display="block"; i.value=S.text; i.focus(); } else { S.text=i.value; i.style.display="none"; refreshOverlay(); } };
+  $("textInput").addEventListener("input",function(){ S.text=this.value; refreshOverlay(); });
   $("textInput").addEventListener("keydown",function(e){ if(e.key==="Enter"){ this.style.display="none"; refreshOverlay(); } });
   $("shutter").onclick=takePhoto;
-  $("flipBtn").onclick=function(){ state.facing = state.facing==="environment" ? "user" : "environment"; startCam(); };
-  $("uploadBtn").onclick=function(){ $("fileIn").click(); };
+  $("flipBtn").onclick=()=>{ S.facing = S.facing==="environment" ? "user" : "environment"; startCam(); };
+  $("uploadBtn").onclick=()=>$("fileIn").click();
   $("fileIn").onchange=function(){
-    var f=this.files && this.files[0]; if(!f) return;
-    var r=new FileReader();
-    r.onload=function(){
-      var img=new Image();
-      img.onload=function(){
-        var w=Math.min(1080,img.naturalWidth), h=Math.round(w*img.naturalHeight/img.naturalWidth);
-        postImage(drawToCanvas(img,w,h));
-      };
-      img.src=r.result;
-    };
+    const f=this.files && this.files[0]; if(!f) return;
+    const r=new FileReader();
+    r.onload=()=>{ const img=new Image(); img.onload=()=>{ const w=Math.min(1080,img.naturalWidth), h=Math.round(w*img.naturalHeight/img.naturalWidth); openReview(render(img,w,h)); }; img.src=r.result; };
     r.readAsDataURL(f); this.value="";
   };
 
-  /* ---- stories list & viewer ---- */
-  function renderStories(){
-    allStories().then(function(all){
-      var now=Date.now();
-      var live=all.filter(function(s){return now-s.t<DAY;}).sort(function(a,b){return b.t-a.t;});
-      var mine=$("myStories"), list=$("storyList");
-      mine.innerHTML=""; list.innerHTML="";
-      if(!live.length){ list.innerHTML='<div class="empty">No stories yet.<br>Take a photo and it will show here for 24 hours.</div>'; return; }
-      var add=document.createElement("button"); add.className="bubble"; add.innerHTML='<img src="'+live[0].img+'" alt=""><div><div class="t">My story</div><div class="s">'+live.length+' photo'+(live.length>1?"s":"")+' · tap to watch</div></div>';
-      add.onclick=function(){ openViewer(live); };
-      mine.appendChild(add);
-      live.forEach(function(s,i){
-        var b=document.createElement("button"); b.className="bubble";
-        var mins=Math.max(1,Math.round((now-s.t)/60000));
-        var when= mins<60 ? mins+"m ago" : Math.round(mins/60)+"h ago";
-        b.innerHTML='<img src="'+s.img+'" alt=""><div><div class="t">Story '+(i+1)+'</div><div class="s">'+when+'</div></div>';
-        b.onclick=function(){ openViewer(live.slice(i)); };
-        list.appendChild(b);
-      });
+  /* ---------- review: save, send, story, delete ---------- */
+  function openReview(dataUrl){ S.pending=dataUrl; $("rimg").src=dataUrl; stopCam(); show("review"); }
+  async function dataUrlToFile(url, name){ const b=await (await fetch(url)).blob(); return new File([b], name, {type:"image/jpeg"}); }
+  function download(url, name){ const a=document.createElement("a"); a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove(); }
+  async function shareImage(url){
+    try{
+      const file = await dataUrlToFile(url, "tilawa-"+Date.now()+".jpg");
+      if(navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file], title:"Tilawa"}); return true; }
+      if(navigator.share){ await navigator.share({title:"Tilawa", text:"Made with Tilawa"}); return true; }
+    }catch(e){ if(e && e.name==="AbortError") return false; }
+    download(url, "tilawa-"+Date.now()+".jpg"); toast("Sharing not supported here. Photo downloaded."); return false;
+  }
+  function uniq(){ return String(Date.now())+Math.random().toString(36).slice(2,7); }
+  $("rSave").onclick=async()=>{
+    if(!S.pending) return;
+    await put("memories", {id:uniq(), uid:S.uid||"guest", t:Date.now(), img:S.pending});
+    download(S.pending, "tilawa-"+Date.now()+".jpg");
+    toast("Saved to Memories"); S.pending=null; show("camera");
+  };
+  $("rSend").onclick=()=>{ if(S.pending) shareImage(S.pending); };
+  $("rStory").onclick=async()=>{
+    if(!S.pending) return;
+    await put("stories", {id:uniq(), uid:S.uid||"guest", t:Date.now(), img:S.pending});
+    toast("Added to your story"); S.pending=null; show("camera");
+  };
+  $("rDelete").onclick=()=>{ S.pending=null; toast("Deleted"); show("camera"); };
+
+  /* ---------- memories & stories ---------- */
+  async function renderMemories(){
+    const list=(await all("memories")).filter(m=>m.uid===(S.uid||"guest")).sort((a,b)=>b.t-a.t);
+    const grid=$("memGrid"); grid.innerHTML="";
+    $("memEmpty").hidden = list.length>0;
+    list.forEach((m,i)=>{ const b=document.createElement("button"); b.innerHTML=`<img src="${m.img}" alt="">`; b.onclick=()=>openViewer(list.slice(i),"memories"); grid.appendChild(b); });
+  }
+  async function renderStories(){
+    const now=Date.now();
+    const live=(await all("stories")).filter(s=>s.uid===(S.uid||"guest") && now-s.t<DAY).sort((a,b)=>b.t-a.t);
+    const list=$("storyList"); list.innerHTML="";
+    $("storyEmpty").hidden = live.length>0;
+    live.forEach((s,i)=>{
+      const b=document.createElement("button"); b.className="bubble";
+      const mins=Math.max(1,Math.round((now-s.t)/60000)); const when= mins<60 ? mins+"m ago" : Math.round(mins/60)+"h ago";
+      b.innerHTML=`<img src="${s.img}" alt=""><div><div class="t">My story ${i+1}</div><div class="s">${when}</div></div>`;
+      b.onclick=()=>openViewer(live.slice(i),"stories"); list.appendChild(b);
     });
   }
-  function openViewer(items){
-    state.viewing=items; state.vi=0; buildBars(); show("viewer"); playCurrent();
+  function openViewer(items, mode){
+    S.viewing=items; S.vi=0; S.mode=mode;
+    const bars=$("bars"); bars.innerHTML=""; items.forEach(()=>{ const d=document.createElement("div"); d.appendChild(document.createElement("i")); bars.appendChild(d); });
+    $("memBar").hidden = mode!=="memories";
+    show("viewer"); play();
   }
-  function buildBars(){
-    var bars=$("bars"); bars.innerHTML="";
-    state.viewing.forEach(function(){ var d=document.createElement("div"); d.appendChild(document.createElement("i")); bars.appendChild(d); });
+  function play(){
+    clearTimeout(S.timer);
+    const items=S.viewing;
+    if(S.vi>=items.length || items.length===0){ show(S.mode==="memories"?"memories":"stories"); return; }
+    if(S.vi<0) S.vi=0;
+    S.current=items[S.vi];
+    $("vimg").src=S.current.img;
+    const bars=$("bars").children;
+    for(let i=0;i<bars.length;i++){ const f=bars[i].firstChild; f.style.transition="none"; f.style.width = i<S.vi?"100%":"0"; }
+    const cur=bars[S.vi].firstChild;
+    if(S.mode==="stories"){
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{ cur.style.transition="width 5s linear"; cur.style.width="100%"; }));
+      S.timer=setTimeout(()=>{ S.vi++; play(); },5000);
+    } else {
+      cur.style.width="100%";
+    }
   }
-  function playCurrent(){
-    clearTimeout(state.timer);
-    var items=state.viewing; if(!items.length){ show("stories"); return; }
-    if(state.vi>=items.length){ show("stories"); return; }
-    if(state.vi<0) state.vi=0;
-    $("vimg").src=items[state.vi].img;
-    var bars=$("bars").children;
-    for(var i=0;i<bars.length;i++){ var fill=bars[i].firstChild; fill.style.transition="none"; fill.style.width = i<state.vi?"100%":"0"; }
-    var cur=bars[state.vi].firstChild;
-    requestAnimationFrame(function(){ requestAnimationFrame(function(){ cur.style.transition="width 5s linear"; cur.style.width="100%"; }); });
-    state.timer=setTimeout(function(){ state.vi++; playCurrent(); },5000);
-    $("vwho").textContent="Tilawa";
-  }
-  $("tapNext").onclick=function(){ state.vi++; playCurrent(); };
-  $("tapPrev").onclick=function(){ state.vi=Math.max(0,state.vi-1); playCurrent(); };
-  $("closeView").onclick=function(){ clearTimeout(state.timer); show("stories"); };
+  $("tapNext").onclick=()=>{ S.vi++; play(); };
+  $("tapPrev").onclick=()=>{ S.vi=Math.max(0,S.vi-1); play(); };
+  $("closeView").onclick=()=>{ clearTimeout(S.timer); show(S.mode==="memories"?"memories":"stories"); };
+  $("mSend").onclick=()=>{ if(S.current) shareImage(S.current.img); };
+  $("mDelete").onclick=async()=>{
+    if(!S.current) return;
+    if(!confirm("Delete this photo from Memories?")) return;
+    await del("memories", S.current.id);
+    toast("Deleted"); S.viewing=S.viewing.filter(x=>x.id!==S.current.id);
+    if(!S.viewing.length){ show("memories"); } else { if(S.vi>=S.viewing.length) S.vi=S.viewing.length-1; play(); }
+  };
 
-  /* ---- navigation ---- */
+  /* ---------- navigation ---------- */
   function show(name){
-    ["camera","stories","viewer"].forEach(function(n){ $(n).classList.toggle("on", n===name); });
+    ["auth","camera","review","memories","stories","viewer"].forEach(n=>$(n).classList.toggle("on", n===name));
+    $("nav").hidden = name==="auth" || name==="review" || name==="viewer";
     $("navCam").classList.toggle("on", name==="camera");
+    $("navMem").classList.toggle("on", name==="memories");
     $("navStories").classList.toggle("on", name==="stories");
-    if(name==="camera") startCam();
+    if(name==="camera"){ startCam(); }
+    if(name!=="camera") stopCam();
+    if(name==="memories") renderMemories();
     if(name==="stories") renderStories();
-    if(name!=="camera" && state.stream){ state.stream.getTracks().forEach(function(t){t.stop();}); state.stream=null; }
   }
-  $("navCam").onclick=function(){ show("camera"); };
-  $("navStories").onclick=function(){ show("stories"); };
+  $("navCam").onclick=()=>show("camera");
+  $("navMem").onclick=()=>show("memories");
+  $("navStories").onclick=()=>show("stories");
+  $("signOut").onclick=signOutNow;
 
-  /* ---- start ---- */
-  purgeOld();
-  setTimeout(function(){ var i=$("intro"); if(i) i.remove(); }, 1400);
-  show("camera");
-})();
+  /* ---------- auth screen wiring ---------- */
+  $("tabIn").onclick=()=>setAuthMode("in");
+  $("tabUp").onclick=()=>setAuthMode("up");
+  $("authGo").onclick=submitAuth;
+  $("pass").addEventListener("keydown",e=>{ if(e.key==="Enter") submitAuth(); });
+  $("guest").onclick=()=>enterApp("guest");
+
+  /* ---------- start ---------- */
+  setTimeout(()=>{ const i=document.getElementById("intro"); if(i) i.remove(); }, 1400);
+  (async()=>{
+    const auth = await loadAuth();
+    if(auth){
+      S.fa.onAuthStateChanged(auth, u=>{
+        if(u){ enterApp(u.uid); }
+        else if(S.uid && S.uid!=="guest"){ S.uid=null; show("auth"); }
+        else if(!S.uid){ show("auth"); }
+      });
+    } else {
+      show("auth");
+      $("authMsg").textContent = "Accounts are not set up yet. You can continue without an account.";
+    }
+  })();
 </script>
 </body>
 </html>
